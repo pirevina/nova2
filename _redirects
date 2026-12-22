@@ -1,0 +1,2 @@
+# Cloudflare Pages Pretty URLs otomatik olarak /sayfa -> sayfa.html eşlemesini yapar.
+# Burada /sayfa /sayfa.html 200 kuralı yazmak Cloudflare Pages'te ERR_TOO_MANY_REDIRECTS döngüsüne yol açar.

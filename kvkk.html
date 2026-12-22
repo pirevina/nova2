@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KVKK Aydınlatma Metni ve Çerez Politikası — Nova Etüt Salonu Batman</title>
+  <meta name="description" content="Nova Etüt Salonu 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında aydınlatma metni, iletişim formu gizlilik kuralları ve çerez politikası." />
+  <link rel="canonical" href="https://nova.tr/kvkk.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#F4F6FA; --bg-raised:#FFFFFF; --fg:#0B1B36; --muted:#4A5D7A;
+      --line:#D4DFEE; --teal:#1B447E; --teal-ink:#FFFFFF;
+      --terracotta:#B8820E; --mustard:#E8B839; --gold:#E8B839;
+      --font-display:'Fraunces', Georgia, serif;
+      --font-body:'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#081428; --bg-raised:#102240; --fg:#F2F6FC; --muted:#A5B6D2;
+        --line:#1F365C; --teal:#5692E0; --teal-ink:#071224;
+        --terracotta:#F0C24B; --mustard:#F0C24B; --gold:#F0C24B;
+      }
+    }
+    *,*::before,*::after{box-sizing:border-box;}
+    body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.72;-webkit-font-smoothing:antialiased;}
+    h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.015em;}
+    a{color:inherit;}
+    .wrap{max-width:1120px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px));}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terracotta);font-weight:700;margin:0;}
+    .eyebrow::before{content:"";width:18px;height:2px;background:var(--mustard);display:inline-block;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:3px;font-weight:700;font-size:.9rem;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:opacity .15s ease;font-family:var(--font-body);}
+    .btn-solid{background:var(--gold);color:#0B1B36;}
+    .btn-solid:hover{opacity:.9;}
+
+    /* Header */
+    header.site{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+    .nav-row{display:flex;align-items:center;justify-content:space-between;padding-block:12px;gap:16px;}
+    .logo{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0;}
+    .logo-img{height:44px;width:auto;display:block;}
+    @media (max-width:600px){.logo-img{height:38px;}}
+    nav.links{display:flex;gap:24px;font-size:.9rem;font-weight:600;}
+    nav.links a{text-decoration:none;color:var(--muted);}
+    nav.links a:hover{color:var(--fg);}
+    .nav-toggle{display:none;background:none;border:2px solid var(--line);border-radius:6px;padding:8px 10px;color:var(--fg);cursor:pointer;}
+    @media (max-width:900px){ nav.links{display:none;} .nav-toggle{display:block;} }
+    @media (max-width:600px){ header.site .btn{padding:8px 12px;font-size:.78rem;white-space:nowrap;} }
+    #mobileMenu{display:none;flex-direction:column;gap:4px;padding-bottom:16px;}
+    #mobileMenu.open{display:flex;}
+    #mobileMenu a{padding:10px 4px;text-decoration:none;color:var(--fg);border-top:1px solid var(--line);font-weight:600;}
+
+    /* Legal Card */
+    main{padding:38px 0 72px;}
+    .legal-card{background:var(--bg-raised);border:1px solid var(--line);border-radius:10px;padding:clamp(24px, 4.5vw, 52px);box-shadow:0 12px 34px rgba(11,27,54,.06);}
+    .legal-inner{max-width:780px;margin:0 auto;}
+    h1{font-size:clamp(1.65rem,3.4vw,2.35rem);line-height:1.15;margin:12px 0 14px;}
+    .legal-lead{font-size:1.04rem;color:var(--muted);margin:0 0 26px;padding-bottom:20px;border-bottom:1px solid var(--line);}
+    h2{font-size:1.22rem;margin:28px 0 10px;color:var(--fg);}
+    p{margin:0 0 14px;font-size:.97rem;}
+    ul{margin:0 0 16px;padding-left:20px;}
+    li{margin-bottom:8px;font-size:.96rem;}
+    .info-box{margin:18px 0;padding:16px 18px;border-left:3px solid var(--teal);background:var(--bg);border-radius:0 6px 6px 0;font-size:.94rem;}
+    .info-box strong{color:var(--fg);}
+    .updated-tag{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);}
+
+    footer{background:var(--fg);color:#F2F6FC;padding:28px 0;font-size:.86rem;}
+    .foot-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+    .foot-row a{text-decoration:none;opacity:.85;}
+    .foot-row a:hover{opacity:1;text-decoration:underline;}
+    .foot-sign{margin-top:16px;display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;font-size:.78rem;}
+    .kirkyama-sign{display:inline-flex;align-items:center;gap:8px;opacity:.92;color:#F2F6FC;font-size:.82rem;letter-spacing:.02em;text-decoration:none;transition:opacity .15s ease;}
+    .kirkyama-sign:hover{opacity:1;}
+    .kirkyama-sign img{height:20px;width:auto;display:block;}
+  </style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="nav-row">
+      <a class="logo" href="index.html" aria-label="Nova Etüt Salonu Ana Sayfa">
+        <picture>
+          <source srcset="assets/nova-logo-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="assets/nova-logo.png" alt="Nova Etüt Salonu" class="logo-img">
+        </picture>
+      </a>
+      <nav class="links" aria-label="Ana menü">
+        <a href="kocluk.html">Eğitim Koçluğu</a>
+        <a href="olanaklar.html">Olanaklar</a>
+        <a href="index.html#paketler">Üyelikler</a>
+        <a href="puan-hesaplama.html">Puan Hesapla</a>
+        <a href="rehber.html">Rehber</a>
+        <a href="index.html#iletisim">İletişim</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a class="btn btn-solid" href="index.html#iletisim">Görüşme Planla</a>
+        <button class="nav-toggle" type="button" aria-label="Menü" aria-expanded="false" id="navToggle">☰</button>
+      </div>
+    </div>
+    <div id="mobileMenu">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="kocluk.html">Eğitim Koçluğu</a>
+      <a href="index.html#hikaye">Hikaye</a>
+      <a href="olanaklar.html">Olanaklar</a>
+      <a href="index.html#paketler">Üyelikler</a>
+      <a href="puan-hesaplama.html">Puan Hesaplama Robotu</a>
+      <a href="rehber.html">Çalışma &amp; Sınav Rehberi</a>
+      <a href="index.html#iletisim">İletişim</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="legal-card">
+      <div class="legal-inner">
+        <h1>KVKK Aydınlatma Metni ve Çerez Politikası</h1>
+        <p class="legal-lead">Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) madde 10 ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca; internet sitemiz, çerezler ve iletişim/tanışma talebi formları aracılığıyla işlenen kişisel verileriniz hakkında veli, öğrenci ve ziyaretçilerimizi bilgilendirmek amacıyla hazırlanmıştır.</p>
+
+        <h2>1. Veri Sorumlusu</h2>
+        <div class="info-box">
+          <strong>Nova Etüt Salonu</strong><br />
+          Adres: Gültepe Mah. Aşık Veysel Bulvarı, Efa Life A Blok Altı, No:49AB (Petrol City Arkası · Özmar Yanı), 72070 Merkez / Batman<br />
+          Telefon: <strong>0544 641 21 72</strong>
+        </div>
+
+        <h2>2. Hangi Kişisel Verileri İşliyoruz?</h2>
+        <ul>
+          <li><strong>Kimlik ve iletişim bilgileri:</strong> İletişim veya ücretsiz tanışma günü formları ya da WhatsApp hattımız üzerinden kendi iradenizle paylaştığınız ad-soyad ve telefon numarası.</li>
+          <li><strong>Eğitim ve talep bilgileri:</strong> İlgilendiğiniz sınav grubu (YKS, LGS, KPSS, ALES vb.), üyelik veya birebir koçluk tercihiniz (Sessiz Salon, Sabit Masa, Deneme Kulübü, Eğitim Koçluğu) ve mesaj/görüşme notunuz.</li>
+          <li><strong>İşlem güvenliği ve teknik veriler:</strong> Barındırma (hosting) ve güvenlik altyapısı sağlayıcılarının standart sunucu erişim kayıtları.</li>
+        </ul>
+
+        <h2>3. Kişisel Verilerin İşlenme Amaçları ve Hukuki Sebepleri</h2>
+        <p>Kişisel verileriniz yalnızca aşağıdaki amaçlarla, KVKK’nın 5. maddesinde belirtilen <em>“bir sözleşmenin kurulması veya ifasıyla doğrudan doğruya ilgili olması”</em>, <em>“ilgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaatleri için veri işlenmesinin zorunlu olması”</em> ve gereken hallerde açık rızanız hukuki sebeplerine dayanılarak işlenir:</p>
+        <ul>
+          <li>Veli ve öğrencilerden gelen salon tanıtımı, kontenjan sorgulama ve ücretsiz tanışma günü taleplerinin yanıtlanması ve randevu planlanması,</li>
+          <li>Öğrencinin sınav grubuna uygun çalışma düzeni ve opsiyonel eğitim koçluğu hakkında bilgilendirme yapılması,</li>
+          <li>Bilgi güvenliğinin sağlanması ve kötü niyetli otomatik form gönderimlerinin (spam) engellenmesi.</li>
+        </ul>
+
+        <h2>4. Çerez Politikası ve Kullanılan Çerez Türleri</h2>
+        <p>İnternet sitemizde kullanıcı deneyimini iyileştirmek, güvenliği sağlamak ve sayfa işlevlerini düzgün çalıştırmak amacıyla sınırlı teknik veriler ve tarayıcı depolama mekanizmaları kullanılmaktadır:</p>
+        <ul>
+          <li><strong>Zorunlu Çerezler ve Yerel Depolama:</strong> Web sitesinin düzgün çalışabilmesi, güvenliğin sağlanması, harita/yorum önizlemelerinin ve temel gezinti işlevlerinin yerine getirilebilmesi için gereklidir.</li>
+          <li><strong>İşlevsel Tercihler:</strong> Odak sayacı veya odak müzik çalar gibi araçların tarayıcı içi çalışma tercihlerinin korunmasını sağlar.</li>
+          <li><strong>Performans ve Analitik Çerezler:</strong> Site kullanımını ölçmeye yönelik analitik araçlar kullanılması halinde yalnızca açık rızanız doğrultusunda anonim istatistiksel veri işlenir.</li>
+          <li><strong>Üçüncü Taraf Bağlantıları:</strong> Sitemizde gömülü Google Haritalar bileşeni ile WhatsApp ve Instagram yönlendirmeleri bulunur. Doğrudan telefon araması veya WhatsApp butonlarına yapılan tıklamalar sitemiz üzerinde ek çerez verisi üretmez.</li>
+        </ul>
+
+        <h2>5. Çerez Tercihlerinin Yönetimi</h2>
+        <p>Ziyaretçilerimiz kullandıkları internet tarayıcısının (Chrome, Safari, Firefox, Edge vb.) ayarlar menüsü üzerinden çerezleri diledikleri zaman kısıtlayabilir, engelleyebilir veya mevcut tarayıcı verilerini silebilirler. Zorunlu teknik bileşenlerin devre dışı bırakılması durumunda sitenin bazı özelliklerinin beklendiği şekilde çalışmayabileceğini hatırlatırız.</p>
+
+        <h2>6. Verilerin Aktarımı ve Saklama Süresi</h2>
+        <p>Paylaştığınız iletişim ve talep verileri hiçbir şekilde üçüncü kişilere ticari amaçla satılmaz veya kiralanmaz. Verileriniz yalnızca talebinizin karşılanması amacıyla yetkili salon yöneticisi/eğitim koçuna iletilir ve yasal zorunluluk bulunması halinde yetkili kamu kurumlarıyla paylaşılabilir. İletişim talebinizin sonuçlanmasını takiben mevzuatta öngörülen azami süreler sonunda verileriniz silinir veya anonimleştirilir.</p>
+
+        <h2>7. KVKK Madde 11 Kapsamındaki Haklarınız</h2>
+        <p>6698 sayılı KVKK’nın 11. maddesi uyarınca veri sorumlusu olarak salonumuza başvurarak;</p>
+        <ul>
+          <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme ve işlenmişse buna ilişkin bilgi talep etme,</li>
+          <li>Verilerinizin işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme,</li>
+          <li>Eksik veya yanlış işlenmiş verilerin düzeltilmesini, kanuni şartlar çerçevesinde silinmesini veya yok edilmesini isteme,</li>
+          <li>İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme</li>
+        </ul>
+        <p>haklarına sahipsiniz. Taleplerinizi <strong>0544 641 21 72</strong> numaralı telefonumuz üzerinden veya Gültepe Mah. Aşık Veysel Bulvarı, Efa Life A Blok Altı, No:49AB Merkez / Batman adresimize şahsen başvurarak iletebilirsiniz.</p>
+
+        <p class="updated-tag">Son güncelleme: Aralık 2026 · Nova Etüt Salonu, Batman</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span><strong>Nova Etüt Salonu</strong> · Gültepe Mah. Aşık Veysel Bulvarı, Efa Life A Blok Altı, Batman</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="kocluk.html">Eğitim Koçluğu</a>
+        <a href="olanaklar.html">Olanaklar</a>
+        <a href="index.html#paketler">Üyelikler</a>
+        <a href="puan-hesaplama.html">Puan Hesaplama Robotu</a>
+        <a href="rehber.html">Çalışma &amp; Sınav Rehberi</a>
+        <a href="index.html#iletisim">İletişim</a>
+        <a href="kvkk.html">KVKK</a>
+      </div>
+    </div>
+    <div class="foot-sign">
+      <a class="kirkyama-sign" href="https://kirkyama.uk" target="_blank" rel="noopener noreferrer" aria-label="kırkyama. özenle sunar.">
+        <img src="assets/kirkyama-badge.png" alt="kırkyama." />
+        <span>özenle sunar.</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var toggle = document.getElementById('navToggle');
+  var menu = document.getElementById('mobileMenu');
+  if(!toggle || !menu) return;
+  toggle.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "version": 2,
+    "updatedAt": "2026-12-21T01:45:00+03:00",
+    "siteUrl": "https://novaetut.com",
+    "siteName": "Nova Etüt Salonu",
+    "tagline": "Gültepe · Batman"
+  },
+  "hero": {
+    "title": "Her usta, bir zamanlar çıraktı.",
+    "lead": "Nova Etüt Salonu’nda 12 yıla yayılan tecrübeli eğitim koçluğu hizmetimiz ile sessiz, ferah bireysel çalışma salonunu bir araya getiriyoruz. Başarı tesadüf değildir; doğru planlamanın ve düzenli emeğin sonucudur.",
+    "slides": [
+      {
+        "tag": "Çırak",
+        "sub": "Ham Madde",
+        "title": "Her Çalışma Boş Bir Sayfayla Başlar",
+        "text": "Masanız, kalemleriniz ve henüz işlenmemiş sabrınızla; gün burada, sessizce başlar.",
+        "ctaText": "Ücretsiz Tanışma Günü",
+        "ctaHref": "#iletisim",
+        "image": "assets/banner-ornek-1.jpg",
+        "imageAlt": "Çırak · Ham Madde: sabah güneşinde boş defter ve çalışma masası illüstrasyonu",
+        "textColor": "#2A1E10",
+        "scrimClass": "s1",
+        "btnClass": "btn-solid"
+      },
+      {
+        "tag": "Emek",
+        "sub": "İşçilik",
+        "title": "Gerçek Ustalık, Günlük Tekrarda Saklıdır",
+        "text": "Birebir koçluk ve deneme takibiyle; emeğinizi her gün biraz daha ileri taşıyoruz.",
+        "ctaText": "Yolculuğu İncele",
+        "ctaHref": "#hikaye",
+        "image": "assets/banner-ornek-2.jpg",
+        "imageAlt": "Emek · İşçilik: masa lambası altında odaklanarak ders çalışan öğrenci illüstrasyonu",
+        "textColor": "#F4EFDA",
+        "scrimClass": "s2",
+        "btnClass": "btn-teal"
+      },
+      {
+        "tag": "Usta",
+        "sub": "Eser",
+        "title": "Sonuç, Sabırla İşlenmiş Bir Emeğin Eseridir",
+        "text": "Deneme kulübü ve düzenli takiple; emeğiniz zamanla kendi eserinize dönüşür.",
+        "ctaText": "Donanımı Gör",
+        "ctaHref": "olanaklar.html",
+        "image": "assets/banner-ornek-3.jpg",
+        "imageAlt": "Usta · Eser: kütüphane kemerlerinden altın gün doğumuna yükselen öğrenci illüstrasyonu",
+        "textColor": "#FFF6E8",
+        "scrimClass": "s3",
+        "btnClass": "btn-solid"
+      }
+    ]
+  },
+  "exams": {
+    "eyebrow": "2027 Sınav Takvimi",
+    "items": [
+      {
+        "id": "yks",
+        "pillLabel": "YKS 2027",
+        "target": "2027-06-19T10:15:00+03:00",
+        "label": "19 Haziran 2027 Cumartesi · TYT (AYT/YDT: 20 Haziran 2027)",
+        "calc": "puan-hesaplama.html#yks"
+      },
+      {
+        "id": "lgs",
+        "pillLabel": "LGS 2027",
+        "target": "2027-06-13T09:30:00+03:00",
+        "label": "13 Haziran 2027 Pazar · MEB Merkezî Sınav",
+        "calc": "puan-hesaplama.html#lgs"
+      },
+      {
+        "id": "kpss",
+        "pillLabel": "KPSS 2027",
+        "target": "2027-09-12T10:15:00+03:00",
+        "label": "12 Eylül 2027 Pazar · KPSS A Grubu (GY-GK)",
+        "calc": "puan-hesaplama.html#kpss"
+      },
+      {
+        "id": "ales",
+        "pillLabel": "ALES/1 2027",
+        "target": "2027-04-11T10:15:00+03:00",
+        "label": "11 Nisan 2027 Pazar · ÖSYM ALES/1",
+        "calc": "puan-hesaplama.html#ales"
+      },
+      {
+        "id": "ags",
+        "pillLabel": "MEB-AGS 2027",
+        "target": "2027-07-11T10:15:00+03:00",
+        "label": "11 Temmuz 2027 Pazar · Akademi Giriş Sınavı",
+        "calc": "puan-hesaplama.html#ags"
+      }
+    ]
+  },
+  "story": {
+    "titleLeft": "Bir çalışma salonundan fazlası Nova'da şekillendi",
+    "titleRight": "Düzenli çalışma disiplini arayanlar",
+    "lead": "Nova Etüt Salonu, sınava hazırlanan öğrencilerin evde veya kalabalık alanlarda bulamadığı gerçek sessizliği aramasıyla doğdu. Günübirlik giriş-çıkış olmadan, yalnızca düzenli aylık üyelerle; geniş bölmeli masalar, her masada kişisel priz, kafeterya, mescit ve isteğinize bağlı birebir koçluk desteği sunuyoruz.",
+    "quoteText": "“Denizli'den Batman'a geldim ve iyi ki Nova Etüt Merkezi'ni tercih etmişim diyorum. İlk günden itibaren gördüğüm ilgi, samimiyet ve güler yüz sayesinde kendimi hiç yabancı hissetmedim. Bir öğrenci olarak burada bulunmaktan ve bu güzel ortamın bir parçası olmaktan çok mutluyum. İyi ki Nova!”",
+    "quoteAuthor": "Ecem Polat · Google Haritalar Değerlendirmesi (5,0 / 5) ↗",
+    "quoteUrl": "https://www.google.com/maps/reviews/@37.923709,41.1408624,17z/data=!3m1!4b1!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tWTmVtMUNlR2h6VEZSTVZuRllaVU5RU1hWeGNGRRAB!2m1!1s0x0:0x4d226417183c36df?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "audience": [
+      "YKS / TYT–AYT’ye hazırlananlar",
+      "KPSS ve kurum sınavlarına çalışanlar",
+      "LGS’ye hazırlanan 8. sınıf öğrencileri",
+      "Günübirlik kalabalık yerine düzenli aylık çalışma disiplini arayanlar"
+    ]
+  },
+  "packages": {
+    "title": "İhtiyacınıza uygun üyeliği seçin",
+    "lead": "Ücretler ve güncel masa kontenjanı, salonumuzu yerinde incelediğiniz yüz yüze görüşmede paylaşılmaktadır.",
+    "groups": [
+      {
+        "groupTitle": "A · Deneme Kulübü Programı",
+        "items": [
+          {
+            "name": "Deneme Kulübü Paketi",
+            "description": "YKS, KPSS ve LGS adayları için gerçek sınav düzeninde düzenli deneme sınavları ve sonuç analizi.",
+            "ctaText": "Bilgi al →",
+            "waText": "Merhaba, Nova Etüt Salonu Deneme Kulübü Paketi ve takvimi hakkında bilgi almak istiyorum."
+          }
+        ]
+      },
+      {
+        "groupTitle": "B · Bireysel Çalışma Salonu Üyelikleri",
+        "items": [
+          {
+            "name": "Sabit Masa Üyeliği",
+            "description": "Ay boyunca yalnızca size tahsis edilen kişiye özel geniş bölmeli masa ile yer arama stresi olmadan kesintisiz düzen.",
+            "ctaText": "Kontenjan sor →",
+            "waText": "Merhaba, Nova Etüt Salonu Sabit Masa Üyeliği ve kontenjan bilgisi için görüşme planlamak istiyorum."
+          },
+          {
+            "name": "Aylık Standart Üyelik",
+            "description": "Salı–Pazar 09:00–22:00 arasında salonun uygun bölmeli masalarından düzenli aylık faydalanma.",
+            "ctaText": "Görüşme planla →",
+            "waText": "Merhaba, Nova Etüt Salonu Aylık Standart Üyelik için görüşme planlamak istiyorum."
+          }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "hoursTitle": "Salı – Pazar, 09:00 – 22:00",
+    "hoursRows": [
+      ["Pazartesi", "Kapalı"],
+      ["Salı – Pazar", "09:00 – 22:00"]
+    ],
+    "addressLines": [
+      "Gültepe Mah. Aşık Veysel Bulvarı,",
+      "Efa Life A Blok Altı, No:49AB",
+      "(Petrol City Arkası · Özmar Yanı)",
+      "72070 Merkez / Batman"
+    ],
+    "addressCopyText": "Gültepe Mah. Aşık Veysel Bulvarı, Efa Life A Blok Altı (Petrol City Arkası - Özmar Yanı), No:49AB, 72070 Merkez / Batman",
+    "transitText": "Şehrin en işlek bölgelerinden bir minibüs veya otobüs uzaklığında. Sessiz, sakin bir çalışma alanına Beyaz, Mor, Sarı minibüsler veya 1A ve 1B otobüsleriyle gelebilirsiniz.",
+    "phoneDisplay": "0544 641 21 72",
+    "phoneRaw": "05446412172",
+    "whatsapp": "905446412172",
+    "googleMapsUrl": "https://maps.app.goo.gl/WmnmSVj6D8cphxf48",
+    "instagramHandle": "@nova.etutmerkezi",
+    "instagramUrl": "https://www.instagram.com/nova.etutmerkezi/"
+  },
+  "faqs": [
+    {
+      "q": "Pazartesi günleri açık mısınız?",
+      "a": "Hayır, salonumuz Pazartesi günleri kapalıdır. Salı–Pazar 09:00–22:00 saatleri arasında hizmet veriyoruz."
+    },
+    {
+      "q": "Aylık Standart Üyelik ile Sabit Masa Üyeliği arasındaki fark nedir?",
+      "a": "Aylık Standart Üyelikte salonun uygun çalışma masalarını ay boyunca kullanabilirsiniz. Sabit Masa Üyeliğinde ise ay boyunca yalnızca size ayrılmış tek bir kişisel masa tahsis edilir."
+    },
+    {
+      "q": "Günlük veya haftalık giriş yapabiliyor muyuz?",
+      "a": "Hayır. Salonumuzun sessizliğini ve odaklanma düzenini koruyabilmek için günübirlik giriş almıyor, yalnızca düzenli aylık üyelerle çalışıyoruz."
+    },
+    {
+      "q": "Sadece çalışma salonuna kayıt olabilir miyim, koçluk zorunlu mu?",
+      "a": "Koçluk ve deneme kulübü tamamen opsiyoneldir. Dilerseniz yalnızca Aylık Standart veya Sabit Masa üyeliği ile bireysel çalışma salonumuzdan faydalanabilirsiniz."
+    },
+    {
+      "q": "Kayıt olmadan önce gelip salonu ve masaları görebilir miyiz?",
+      "a": "Elbette. Öğrencilerimizin ve velilerimizin karar vermeden önce masaları, priz düzenini, kafeterya ve mescit alanlarını yerinde görmesini özellikle öneriyoruz. WhatsApp veya telefonla iletişime geçerek görüşme saati belirleyebilirsiniz."
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-salon-1",
+      "src": "assets/nova-salon.jpg",
+      "alt": "Nova Etüt Salonu geniş bölmeli bireysel çalışma masaları",
+      "badge": "01 · Çalışma Salonu",
+      "title": "Bireysel Bölmeli Çalışma Alanı",
+      "desc": "Geniş bölmeli masalar, ergonomik fileli sandalyeler ve her masada kişisel priz.",
+      "layout": "wide",
+      "showInGrid": true
+    },
+    {
+      "id": "gal-salon-2",
+      "src": "assets/salon 2.jpeg",
+      "alt": "Nova Etüt Salonu odaklanma atmosferi",
+      "badge": "Çalışma Salonu",
+      "title": "Çalışma Salonu · Odaklanma Atmosferi",
+      "desc": "Bölmeli kişisel masalar ve denetimli sessizlik içinde verimli çalışma düzeni.",
+      "layout": "third",
+      "showInGrid": false
+    },
+    {
+      "id": "gal-salon-detay",
+      "src": "assets/nova-salon-detay.jpg",
+      "alt": "Nova Etüt Salonu kişisel prizli geniş bölmeli çalışma masaları",
+      "badge": "04 · Masa & Priz Detayı",
+      "title": "Bölmeli Masa & Kişisel Priz",
+      "desc": "Her çalışma kabininde doğrudan priz, yan mahremiyet paneli ve fileli sandalye.",
+      "layout": "third",
+      "showInGrid": true
+    },
+    {
+      "id": "gal-kafeterya-2",
+      "src": "assets/Kafetrya 2.jpeg",
+      "alt": "Nova Etüt Salonu kafeterya ve mola alanı",
+      "badge": "02 · Mola Alanı",
+      "title": "Kafeterya & Dinlenme",
+      "desc": "Çalışma alanının sessizliğini korumak için izole edilmiş mola bölümü.",
+      "layout": "side",
+      "showInGrid": true
+    },
+    {
+      "id": "gal-kafeterya-1",
+      "src": "assets/Kafetrya 1.jpeg",
+      "alt": "Nova Etüt Salonu kafeterya akşam görünümü",
+      "badge": "Mola Alanı",
+      "title": "Kafeterya & Dinlenme Alanı (Akşam)",
+      "desc": "Mola saatlerinde dinlenebileceğiniz ayrı oturma düzeni.",
+      "layout": "third",
+      "showInGrid": false
+    },
+    {
+      "id": "gal-koc",
+      "src": "assets/koç odası.jpeg",
+      "alt": "Nova Etüt Salonu birebir koçluk ve rehberlik odası",
+      "badge": "03 · Opsiyonel Destek",
+      "title": "Rehberlik & Koçluk Odası",
+      "desc": "Haftalık program ve deneme analizi görüşmeleri için ayrı alan.",
+      "layout": "third",
+      "showInGrid": true
+    },
+    {
+      "id": "gal-giris",
+      "src": "assets/nova-giris-gercek.jpg",
+      "alt": "Nova Etüt Salonu Gültepe Efa Life A Blok gerçek dış cephe ve giriş",
+      "badge": "05 · Dış Cephe & Konum",
+      "title": "Gültepe · Efa Life A Blok",
+      "desc": "Aşık Veysel Bulvarı üzerinde doğrudan erişilebilir merkezi giriş.",
+      "layout": "third",
+      "showInGrid": true
+    }
+  ],
+  "guides": [
+    {
+      "slug": "altini-cizmek-neden-ise-yaramiyor",
+      "categoryKey": "ogrenme",
+      "categoryLabel": "Öğrenme Bilimi",
+      "readTime": "5 dk okuma",
+      "title": "Altını Çizmek Neden İşe Yaramıyor? Bilimin Kanıtladığı 4 Çalışma Yöntemi",
+      "summary": "Defteri üç kez okuyup renkli kalemle çizmek size konuyu bildiğinizi hissettirir; ama sınavda kalem durur. “Yetkinlik yanılsaması” tuzağını nasıl aşarsınız?",
+      "tags": ["Aktif Hatırlama", "Aralıklı Tekrar", "YKS · KPSS · LGS"],
+      "isStaticBuilt": true,
+      "lead": "Amerikan Psikoloji Derneği (APS) bünyesinde yapılan en kapsamlı öğrenme meta-analizinde (Dunlosky ve ark.), öğrencilerin en sık kullandığı üç yöntem — tekrar okuma, altını çizme ve özet çıkarma — verimlilik sıralamasında en alt sırada yer aldı.",
+      "sections": [],
+      "calloutTitle": "Nova Etüt’te Pratik Uygulama",
+      "calloutText": "Haftalık koçluk planlarımızda konuları tek seferlik “bitti” işaretiyle kapatmıyoruz; her hafta geriye dönük aralıklı tekrar blokları ve deneme analiziyle gerçek kalıcılığı ölçüyoruz.",
+      "references": []
+    },
+    {
+      "slug": "woop-ve-surec-hedefi-ile-ertelemeyi-yenmek",
+      "categoryKey": "hedef",
+      "categoryLabel": "Hedef & Planlama",
+      "readTime": "4 dk okuma",
+      "title": "Sadece Hayal Kurmak Enerjiyi Düşürür: WOOP ve Süreç Hedefi ile Ertelemeyi Yenmek",
+      "summary": "“Bu yıl kesin kazanacağım” demek neden masaya oturmaya yetmiyor? New York ve Hamburg Üniversitelerinde geliştirilen WOOP protokolü ertelemeyi nasıl çözer?",
+      "tags": ["WOOP Yöntemi", "Erteleme", "Süreç Hedefi"],
+      "isStaticBuilt": true,
+      "lead": "",
+      "sections": [],
+      "calloutTitle": "",
+      "calloutText": "",
+      "references": []
+    },
+    {
+      "slug": "evde-neden-odaklanamiyoruz-sinav-kaygisi",
+      "categoryKey": "psikoloji",
+      "categoryLabel": "Sınav Psikolojisi",
+      "readTime": "4 dk okuma",
+      "title": "Evde Neden Odaklanamıyoruz? Çalışma Mekânı Sınırı ve Sınav Kaygısını Yönetmek",
+      "summary": "Aynı odada hem uyuyup hem ders çalışmaya çalışmak beyni nasıl yorar? İngiltere, Fransa ve Almanya sınav psikolojisi rehberlerinden somut çözümler.",
+      "tags": ["Mekân Sınırı", "Sınav Kaygısı", "Uyku & Bellek"],
+      "isStaticBuilt": true,
+      "lead": "",
+      "sections": [],
+      "calloutTitle": "",
+      "calloutText": "",
+      "references": []
+    },
+    {
+      "slug": "veliler-icin-sinav-surecinde-5-ilke",
+      "categoryKey": "veli",
+      "categoryLabel": "Veli Rehberi",
+      "readTime": "4 dk okuma",
+      "title": "Sınava Hazırlanan Gence Baskı Değil, Sistem Kurmak: Veliler İçin 5 Somut İlke",
+      "summary": "“Bugün kaç soru çözdün?” sorusu iyi niyetlidir ama çoğu evde iletişimi kilitler. Veliler sınav sürecinde nasıl gerçek ve sakin destek olabilir?",
+      "tags": ["YKS & LGS Velileri", "İletişim", "Koçluk Sistemi"],
+      "isStaticBuilt": true,
+      "lead": "",
+      "sections": [],
+      "calloutTitle": "",
+      "calloutText": "",
+      "references": []
+    }
+  ]
+}

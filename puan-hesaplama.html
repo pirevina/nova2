@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Puan Hesaplama Robotu (YKS, LGS, KPSS, ALES) — Nova Etüt Salonu</title>
+  <meta name="description" content="ÖSYM ve MEB güncel kurallarına göre YKS (TYT, AYT, YDT), LGS, KPSS (P3, P93, P94) ve ALES (SAY, SÖZ, EA) net ve tahmini puan hesaplama aracı. Nova Etüt Salonu Batman." />
+  <meta name="keywords" content="YKS puan hesaplama, TYT AYT net hesaplama, LGS puan hesaplama MEB, KPSS P3 P93 P94 puan hesaplama, ALES puan hesaplama, Nova Etüt Salonu Batman" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://nova.tr/puan-hesaplama.html" />
+
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="YKS, LGS, KPSS ve ALES Puan Hesaplama Robotu — Nova Etüt Salonu" />
+  <meta property="og:description" content="Güncel ÖSYM ve MEB kılavuz kurallarına göre netlerinizi ve tahmini sınav puanlarınızı anında hesaplayın." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nova.tr/puan-hesaplama.html" />
+  <meta property="og:image" content="https://nova.tr/assets/nova-salon.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Nova Etüt Salonu Puan Hesaplama Robotu",
+    "url": "https://nova.tr/puan-hesaplama.html",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "inLanguage": "tr-TR",
+    "description": "MEB LGS ve ÖSYM YKS (TYT, AYT, YDT), KPSS (Lisans, Ön Lisans, Ortaöğretim), ALES net ve tahmini puan hesaplama aracı.",
+    "publisher": {
+      "@type": "EducationalOrganization",
+      "name": "Nova Etüt Salonu",
+      "url": "https://nova.tr/"
+    }
+  }
+  </script>
+
+  <style>
+    :root{
+      --bg:#F4F6FA; --bg-raised:#FFFFFF; --fg:#0B1B36; --muted:#4A5D7A;
+      --line:#D4DFEE; --teal:#1B447E; --teal-ink:#FFFFFF; --terracotta:#B8820E; --mustard:#E8B839; --gold:#E8B839;
+      --font-display:'Bricolage Grotesque',system-ui,sans-serif;
+      --font-body:'Karla',system-ui,-apple-system,sans-serif;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark){
+      :root:not([data-theme="light"]){
+        --bg:#081428; --bg-raised:#102240; --fg:#F2F6FC; --muted:#A5B6D2;
+        --line:#1F365C; --teal:#5692E0; --teal-ink:#071224; --terracotta:#F0C24B; --mustard:#F0C24B; --gold:#F0C24B;
+        color-scheme: dark;
+      }
+    }
+    *, *::before, *::after{box-sizing:border-box;}
+    html{scroll-behavior:smooth;overflow-x:clip;}
+    body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.6;overflow-x:clip;}
+    h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;letter-spacing:-0.01em;}
+    a{color:inherit;}
+    [hidden]{display:none!important;}
+    .wrap{max-width:1120px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px));}
+
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terracotta);font-weight:700;margin:0;}
+    .eyebrow::before{content:"";width:18px;height:2px;background:var(--mustard);display:inline-block;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:3px;font-weight:700;font-size:.9rem;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:opacity .15s ease,background .15s ease,border-color .15s ease;font-family:var(--font-body);}
+    .btn-solid{background:var(--gold);color:#0B1B36;}
+    .btn-solid:hover{opacity:.9;}
+    .btn-teal{background:var(--teal);color:var(--teal-ink);}
+    .btn-teal:hover{opacity:.9;}
+    .btn-line{border-color:var(--fg);color:var(--fg);background:transparent;}
+    .btn-line:hover{background:color-mix(in srgb, var(--fg) 8%, transparent);}
+    .btn-sm{padding:8px 14px;font-size:.82rem;}
+
+    /* Header */
+    header.site{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+    .nav-row{display:flex;align-items:center;justify-content:space-between;padding-block:12px;gap:16px;}
+    .logo{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0;}
+    .logo-img{height:44px;width:auto;display:block;}
+    @media (max-width:600px){.logo-img{height:38px;}}
+    nav.links{display:flex;gap:24px;font-size:.9rem;font-weight:600;}
+    nav.links a{text-decoration:none;color:var(--muted);}
+    nav.links a:hover{color:var(--fg);}
+    .nav-toggle{display:none;background:none;border:2px solid var(--line);border-radius:6px;padding:8px 10px;color:var(--fg);cursor:pointer;}
+    @media (max-width:900px){ nav.links{display:none;} .nav-toggle{display:block;} }
+    #mobileMenu{display:none;flex-direction:column;gap:4px;padding-bottom:16px;}
+    #mobileMenu.open{display:flex;}
+    #mobileMenu a{padding:10px 4px;text-decoration:none;color:var(--fg);border-top:1px solid var(--line);font-weight:600;}
+
+    /* Page Hero */
+    .calc-hero{padding:38px 0 26px;border-bottom:1px solid var(--line);}
+    .calc-hero h1{font-size:clamp(1.75rem,3.6vw,2.65rem);margin:10px 0 10px;line-height:1.12;}
+    .calc-hero p{margin:0;color:var(--muted);max-width:68ch;font-size:1.02rem;}
+
+    /* Exam Tabs */
+    .exam-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 24px;}
+    @media (max-width:740px){.exam-tabs{grid-template-columns:repeat(2,1fr);}}
+    .exam-tab{background:var(--bg-raised);border:1px solid var(--line);border-radius:6px;padding:14px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;color:var(--fg);transition:all .15s ease;font-family:var(--font-body);}
+    .exam-tab:hover{border-color:var(--fg);}
+    .exam-tab.active{background:var(--fg);color:#FFFFFF;border-color:var(--fg);box-shadow:0 10px 24px rgba(11,27,54,.16);}
+    .exam-tab .et-org{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--teal);}
+    .exam-tab.active .et-org{color:var(--mustard);}
+    .exam-tab strong{font-family:var(--font-display);font-size:1.12rem;line-height:1.2;}
+    .exam-tab .et-sub{font-size:.8rem;color:var(--muted);}
+    .exam-tab.active .et-sub{color:rgba(255,253,246,.76);}
+
+    /* Main 2-column Workspace */
+    .calc-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.85fr);gap:24px;align-items:start;padding-bottom:64px;}
+    @media (max-width:940px){.calc-grid{grid-template-columns:1fr;}}
+
+    .panel{background:var(--bg-raised);border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+    .panel + .panel{margin-top:16px;}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:color-mix(in srgb, var(--bg) 52%, var(--bg-raised));}
+    .panel-head h2,.panel-head h3{margin:0;font-size:1.02rem;line-height:1.2;}
+    .panel-tag{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--teal);}
+    .panel-body{padding:16px 18px;}
+
+    /* Sub-pills (KPSS level / YKS area filter) */
+    .sub-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+    .sub-pill{background:var(--bg);border:1px solid var(--line);color:var(--fg);padding:7px 13px;border-radius:999px;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .14s ease;font-family:var(--font-body);}
+    .sub-pill:hover{border-color:var(--fg);}
+    .sub-pill.active{background:var(--teal);border-color:var(--teal);color:var(--teal-ink);}
+
+    /* Test Input Table */
+    .test-table{width:100%;border-collapse:collapse;}
+    .test-table th{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:center;padding:0 6px 10px;border-bottom:1px solid var(--line);}
+    .test-table th:first-child{text-align:left;padding-left:0;}
+    .test-table td{padding:9px 6px;border-bottom:1px solid color-mix(in srgb, var(--line) 70%, transparent);vertical-align:middle;text-align:center;}
+    .test-table tr:last-child td{border-bottom:none;}
+    .test-table td:first-child{text-align:left;padding-left:0;}
+    .lesson-name{font-weight:700;font-size:.94rem;display:block;line-height:1.25;}
+    .lesson-meta{font-size:.76rem;color:var(--muted);display:block;}
+
+    .num-in{width:68px;max-width:100%;padding:8px 6px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:.95rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;transition:border-color .15s ease,box-shadow .15s ease;}
+    .num-in:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 2px color-mix(in srgb, var(--teal) 20%, transparent);}
+    .num-in::-webkit-outer-spin-button,.num-in::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+    .num-in[type=number]{-moz-appearance:textfield;}
+    .blank-cell{font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:34px;}
+    .net-pill{display:inline-block;min-width:56px;padding:4px 8px;border-radius:4px;background:color-mix(in srgb, var(--teal) 12%, transparent);color:var(--teal);font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums;}
+    .net-pill.neg{background:color-mix(in srgb, var(--terracotta) 14%, transparent);color:var(--terracotta);}
+    @media (max-width:540px){
+      .panel-body{padding:12px 14px;}
+      .test-table,.test-table tbody{display:block;width:100%;}
+      .test-table thead{display:none;}
+      .test-table tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:12px 0;border-bottom:1px solid color-mix(in srgb, var(--line) 75%, transparent);align-items:center;}
+      .test-table tr:last-child{border-bottom:none;}
+      .test-table td{display:block;padding:0;border:none;text-align:left;}
+      .test-table td:nth-child(1){grid-column:1;grid-row:1;}
+      .test-table td:nth-child(5){grid-column:2;grid-row:1;justify-self:end;}
+      .test-table td:nth-child(2){grid-column:1;grid-row:2;}
+      .test-table td:nth-child(3){grid-column:2;grid-row:2;}
+      .test-table td:nth-child(2)::before{content:"Doğru";display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:3px;}
+      .test-table td:nth-child(3)::before{content:"Yanlış";display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:3px;}
+      .test-table th.col-blank,.test-table td.col-blank{display:none;}
+      .num-in{width:100%;padding:8px 10px;font-size:.94rem;}
+      .net-pill{min-width:52px;font-size:.86rem;padding:4px 8px;}
+    }
+
+    /* OBP & Options Row */
+    .obp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end;}
+    @media (max-width:540px){.obp-grid{grid-template-columns:1fr;}}
+    .field-lbl{display:flex;flex-direction:column;gap:5px;font-size:.82rem;font-weight:700;color:var(--muted);}
+    .field-lbl input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:.98rem;font-weight:700;font-variant-numeric:tabular-nums;}
+    .field-lbl input:focus{outline:none;border-color:var(--teal);}
+    .check-row{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border:1px dashed var(--line);border-radius:4px;background:color-mix(in srgb, var(--bg) 55%, transparent);cursor:pointer;font-size:.86rem;font-weight:600;user-select:none;}
+    .check-row input{width:17px;height:17px;accent-color:var(--terracotta);cursor:pointer;flex-shrink:0;}
+
+    /* Collapsible AYT blocks */
+    details.acc-group{border-top:1px solid var(--line);}
+    details.acc-group:first-of-type{border-top:none;}
+    details.acc-group summary{list-style:none;cursor:pointer;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--font-display);font-weight:700;font-size:.96rem;background:color-mix(in srgb, var(--bg) 42%, var(--bg-raised));}
+    details.acc-group summary::-webkit-details-marker{display:none;}
+    details.acc-group summary .acc-right{display:flex;align-items:center;gap:10px;font-family:var(--font-body);font-size:.8rem;color:var(--teal);font-weight:700;}
+    details.acc-group summary .acc-chev{transition:transform .2s ease;color:var(--muted);}
+    details.acc-group[open] summary .acc-chev{transform:rotate(180deg);}
+    details.acc-group .acc-body{padding:12px 18px 16px;}
+    @media (max-width:540px){details.acc-group .acc-body{padding:10px 12px 14px;}}
+
+    /* Sticky Results Column */
+    .results-col{position:sticky;top:84px;}
+    .res-card{background:var(--fg);color:#FFFFFF;border-radius:8px;overflow:hidden;border:1px solid rgba(232,184,57,.35);box-shadow:0 18px 46px rgba(11,27,54,.2);}
+    .res-top{padding:18px 20px 14px;border-bottom:1px solid rgba(255,253,246,.12);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+    .res-top-meta span{display:block;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mustard);font-weight:700;}
+    .res-top-meta strong{font-family:var(--font-display);font-size:1.15rem;}
+    .res-reset{background:transparent;border:1px solid rgba(255,253,246,.24);color:rgba(255,253,246,.82);padding:5px 11px;border-radius:999px;font-size:.76rem;font-weight:700;cursor:pointer;font-family:var(--font-body);}
+    .res-reset:hover{border-color:#fff;color:#fff;}
+
+    .res-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;}
+    .score-hero{padding:16px;border-radius:6px;background:rgba(255,253,246,.06);border:1px solid rgba(255,253,246,.12);display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+    .score-hero .sh-lbl{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,253,246,.72);font-weight:700;}
+    .score-hero .sh-val{font-family:var(--font-display);font-size:2.1rem;font-weight:800;color:var(--mustard);line-height:1;font-variant-numeric:tabular-nums;}
+    .score-hero .sh-sub{font-size:.78rem;color:rgba(255,253,246,.68);margin-top:4px;}
+
+    .score-rows{display:flex;flex-direction:column;gap:8px;}
+    .score-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:10px 12px;border-radius:5px;background:rgba(255,253,246,.05);border:1px solid rgba(255,253,246,.09);}
+    .score-row.head{background:transparent;border:none;padding:0 12px 2px;font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,253,246,.52);font-weight:700;}
+    .score-row .sr-name{font-weight:700;font-size:.9rem;}
+    .score-row .sr-name small{display:block;font-size:.72rem;font-weight:500;color:rgba(255,253,246,.62);}
+    .score-row .sr-num{font-family:var(--font-display);font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;min-width:64px;}
+    .score-row .sr-num.hi{color:var(--mustard);}
+    .score-row .sr-num.dim{color:rgba(255,253,246,.75);}
+    .score-row .sr-na{font-size:.76rem;color:rgba(255,253,246,.45);font-weight:600;text-align:right;min-width:64px;}
+
+    .net-summary{display:flex;flex-wrap:wrap;gap:8px;}
+    .ns-chip{flex:1;min-width:110px;padding:9px 11px;border-radius:5px;background:rgba(255,253,246,.05);border:1px solid rgba(255,253,246,.1);}
+    .ns-chip span{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,253,246,.62);font-weight:700;}
+    .ns-chip strong{font-family:var(--font-display);font-size:1.08rem;color:#FFFFFF;font-variant-numeric:tabular-nums;}
+
+    .rule-alert{padding:10px 12px;border-radius:5px;background:rgba(232,184,57,.14);border:1px solid rgba(232,184,57,.36);color:#FCE8B2;font-size:.8rem;line-height:1.45;}
+    .rule-alert.ok{background:rgba(79,166,174,.16);border-color:rgba(79,166,174,.4);color:#C9F0F3;}
+
+    .bar-list{display:flex;flex-direction:column;gap:8px;}
+    .bar-item{display:flex;flex-direction:column;gap:4px;}
+    .bar-item-top{display:flex;justify-content:space-between;font-size:.78rem;color:rgba(255,253,246,.82);}
+    .bar-track{height:6px;border-radius:999px;background:rgba(255,253,246,.12);overflow:hidden;}
+    .bar-fill{height:100%;border-radius:999px;background:var(--mustard);transition:width .25s ease;}
+
+    .res-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:4px;}
+    @media (max-width:440px){.res-actions{grid-template-columns:1fr;}}
+    .res-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:4px;font-size:.82rem;font-weight:700;cursor:pointer;text-decoration:none;font-family:var(--font-body);transition:opacity .15s ease;}
+    .res-btn-copy{background:rgba(255,253,246,.1);border:1px solid rgba(255,253,246,.22);color:#FFFFFF;}
+    .res-btn-copy:hover{background:rgba(255,253,246,.18);}
+    .res-btn-wa{background:var(--terracotta);border:1px solid var(--terracotta);color:#FFFFFF;}
+    .res-btn-wa:hover{opacity:.9;}
+
+    /* Honest Methodology & Disclaimer */
+    .method-box{margin-top:16px;padding:16px 18px;border:1px solid var(--line);border-radius:6px;background:var(--bg-raised);font-size:.84rem;color:var(--muted);line-height:1.6;}
+    .method-box strong{color:var(--fg);}
+    .method-box ul{margin:8px 0 0;padding-left:18px;}
+    .method-box li{margin-bottom:4px;}
+
+    footer{background:var(--fg);color:#F2F6FC;padding:30px 0;font-size:.86rem;}
+    .foot-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+    .foot-row a{text-decoration:none;opacity:.85;}
+    .foot-row a:hover{opacity:1;text-decoration:underline;}
+    .foot-sign{margin-top:16px;display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;font-size:.78rem;}
+    .kirkyama-sign{display:inline-flex;align-items:center;gap:8px;opacity:.92;color:#F2F6FC;font-size:.82rem;letter-spacing:.02em;text-decoration:none;transition:opacity .15s ease;}
+    .kirkyama-sign:hover{opacity:1;}
+    .kirkyama-sign img{height:20px;width:auto;display:block;}
+  </style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="nav-row">
+      <a class="logo" href="index.html" aria-label="Nova Etüt Salonu Ana Sayfa">
+        <picture>
+          <source srcset="assets/nova-logo-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="assets/nova-logo.png" alt="Nova Etüt Salonu" class="logo-img">
+        </picture>
+      </a>
+      <nav class="links" aria-label="Ana menü">
+        <a href="kocluk.html">Eğitim Koçluğu</a>
+        <a href="olanaklar.html">Olanaklar</a>
+        <a href="index.html#paketler">Üyelikler</a>
+        <a href="puan-hesaplama.html">Puan Hesapla</a>
+        <a href="rehber.html">Rehber</a>
+        <a href="index.html#iletisim">İletişim</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a class="btn btn-solid btn-sm" href="index.html#iletisim">Görüşme Planla</a>
+        <button class="nav-toggle" type="button" aria-label="Menü" aria-expanded="false" id="navToggle">☰</button>
+      </div>
+    </div>
+    <div id="mobileMenu">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="kocluk.html">Eğitim Koçluğu</a>
+      <a href="index.html#hikaye">Hikaye</a>
+      <a href="olanaklar.html">Olanaklar</a>
+      <a href="index.html#paketler">Üyelikler</a>
+      <a href="puan-hesaplama.html">Puan Hesaplama Robotu</a>
+      <a href="rehber.html">Çalışma &amp; Sınav Rehberi</a>
+      <a href="index.html#iletisim">İletişim</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="calc-hero">
+    <div class="wrap">
+      <p class="eyebrow">ÖSYM &amp; MEB Referanslı Hesaplama Aracı</p>
+      <h1>YKS, LGS, KPSS ve ALES Puan Hesaplama</h1>
+      <p>Doğru ve yanlış sayılarını girerek netlerini ve güncel ÖSYM / MEB kılavuz kurallarına göre tahmini puanlarını anında görebilirsin. Sonuçlarını tek tıkla kopyalayıp eğitim koçunla paylaşabilirsin.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- Sınav Sekmeleri -->
+    <div class="exam-tabs" role="tablist" aria-label="Sınav seçimi">
+      <button type="button" class="exam-tab active" role="tab" aria-selected="true" data-exam="yks">
+        <span class="et-org">ÖSYM · Üniversite</span>
+        <strong>YKS (TYT · AYT · YDT)</strong>
+        <span class="et-sub">4 yanlış 1 doğru · OBP dahil</span>
+      </button>
+      <button type="button" class="exam-tab" role="tab" aria-selected="false" data-exam="lgs">
+        <span class="et-org">MEB · Lise Geçiş</span>
+        <strong>LGS</strong>
+        <span class="et-sub">3 yanlış 1 doğru · 90 soru</span>
+      </button>
+      <button type="button" class="exam-tab" role="tab" aria-selected="false" data-exam="kpss">
+        <span class="et-org">ÖSYM · Kamu</span>
+        <strong>KPSS</strong>
+        <span class="et-sub">P3 · P93 · P94 (GY-GK)</span>
+      </button>
+      <button type="button" class="exam-tab" role="tab" aria-selected="false" data-exam="ales">
+        <span class="et-org">ÖSYM · Lisansüstü</span>
+        <strong>ALES</strong>
+        <span class="et-sub">SAY · SÖZ · EA (100 soru)</span>
+      </button>
+    </div>
+
+    <!-- Hesaplama Alanı + Anlık Sonuç Kartı -->
+    <div class="calc-grid">
+      <!-- SOL SÜTUN: GİRİŞ FORMLARI -->
+      <div class="inputs-col">
+
+        <!-- ==================== YKS PANELİ ==================== -->
+        <div class="exam-pane" id="pane-yks">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Ortaöğretim Başarı Puanı (OBP)</h2>
+              <span class="panel-tag">Yerleştirme Katkısı</span>
+            </div>
+            <div class="panel-body">
+              <div class="obp-grid">
+                <label class="field-lbl">
+                  Lise Diploma Notu (50 – 100)
+                  <input type="number" id="yksDiploma" min="50" max="100" step="0.1" value="85" />
+                </label>
+                <label class="field-lbl">
+                  OBP Puanı (250 – 500)
+                  <input type="number" id="yksObp" min="250" max="500" step="0.5" value="425" />
+                </label>
+              </div>
+              <label class="check-row">
+                <input type="checkbox" id="yksKirikObp" />
+                <span>Önceki yıl bir yükseköğretim programına yerleştim (Kırık OBP · katsayı 0,12 yerine 0,06 uygulanır)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>TYT · Temel Yeterlilik Testi</h2>
+              <span class="panel-tag">120 Soru · 4 Yanlış 1 Doğru</span>
+            </div>
+            <div class="panel-body">
+              <table class="test-table" id="tbl-tyt">
+                <thead>
+                  <tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th class="col-blank">Boş</th><th>Net</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>AYT &amp; YDT · Alan Testleri</h2>
+              <span class="panel-tag">Sadece girdiğin alanları doldur</span>
+            </div>
+
+            <details class="acc-group" open>
+              <summary>
+                <span>AYT Matematik &amp; Fen Bilimleri (SAY / EA)</span>
+                <span class="acc-right"><span id="sum-ayt-say">0,00 Net</span><span class="acc-chev">▾</span></span>
+              </summary>
+              <div class="acc-body">
+                <table class="test-table" id="tbl-ayt-mf">
+                  <thead>
+                    <tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th class="col-blank">Boş</th><th>Net</th></tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </details>
+
+            <details class="acc-group" open>
+              <summary>
+                <span>AYT Edebiyat – Sosyal Bilimler-1 (EA / SÖZ)</span>
+                <span class="acc-right"><span id="sum-ayt-ea">0,00 Net</span><span class="acc-chev">▾</span></span>
+              </summary>
+              <div class="acc-body">
+                <table class="test-table" id="tbl-ayt-es1">
+                  <thead>
+                    <tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th class="col-blank">Boş</th><th>Net</th></tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </details>
+
+            <details class="acc-group">
+              <summary>
+                <span>AYT Sosyal Bilimler-2 (SÖZ)</span>
+                <span class="acc-right"><span id="sum-ayt-soz2">0,00 Net</span><span class="acc-chev">▾</span></span>
+              </summary>
+              <div class="acc-body">
+                <table class="test-table" id="tbl-ayt-sos2">
+                  <thead>
+                    <tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th class="col-blank">Boş</th><th>Net</th></tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </details>
+
+            <details class="acc-group">
+              <summary>
+                <span>YDT · Yabancı Dil Testi (DİL)</span>
+                <span class="acc-right"><span id="sum-ydt">0,00 Net</span><span class="acc-chev">▾</span></span>
+              </summary>
+              <div class="acc-body">
+                <table class="test-table" id="tbl-ydt">
+                  <thead>
+                    <tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th class="col-blank">Boş</th><th>Net</th></tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- ==================== LGS PANELİ ==================== -->
+        <div class="exam-pane" id="pane-lgs" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>MEB LGS · Merkezî Sınav Testleri</h2>
+              <span class="panel-tag">90 Soru · 3 Yanlış 1 Doğru</span>
+            </div>
+            <div class="panel-body">
+              <table class="test-table" id="tbl-lgs">
+                <thead>
+                  <tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th class="col-blank">Boş</th><th>Net</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <label class="check-row">
+                <input type="checkbox" id="lgsDinMuaf" />
+                <span>Din Kültürü ve Ahlak Bilgisi dersinden muafım (MEB kuralına göre kalan 5 ders üzerinden hesaplanır)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== KPSS PANELİ ==================== -->
+        <div class="exam-pane" id="pane-kpss" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>ÖSYM KPSS · Genel Yetenek &amp; Genel Kültür</h2>
+              <span class="panel-tag">120 Soru · 4 Yanlış 1 Doğru</span>
+            </div>
+            <div class="panel-body">
+              <div class="sub-pills" id="kpssLevelPills" role="tablist" aria-label="KPSS düzeyi">
+                <button type="button" class="sub-pill active" data-kpss="lisans">KPSS Lisans (P3 · P1 · P2)</button>
+                <button type="button" class="sub-pill" data-kpss="onlisans">KPSS Ön Lisans (P93)</button>
+                <button type="button" class="sub-pill" data-kpss="ortaogretim">KPSS Ortaöğretim (P94)</button>
+              </div>
+              <table class="test-table" id="tbl-kpss">
+                <thead>
+                  <tr><th>Test</th><th>Doğru</th><th>Yanlış</th><th class="col-blank">Boş</th><th>Net</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== ALES PANELİ ==================== -->
+        <div class="exam-pane" id="pane-ales" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>ÖSYM ALES · Sayısal &amp; Sözel Testler</h2>
+              <span class="panel-tag">100 Soru · 4 Yanlış 1 Doğru</span>
+            </div>
+            <div class="panel-body">
+              <table class="test-table" id="tbl-ales">
+                <thead>
+                  <tr><th>Test</th><th>Doğru</th><th>Yanlış</th><th class="col-blank">Boş</th><th>Net</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SAĞ SÜTUN: ANLIK SONUÇ KARTI + METODOLOJİ -->
+      <aside class="results-col" aria-live="polite">
+        <div class="res-card">
+          <div class="res-top">
+            <div class="res-top-meta">
+              <span id="resBadge">ÖSYM · YKS SONUÇ ÖZETİ</span>
+              <strong id="resTitle">Tahmini YKS Puanları</strong>
+            </div>
+            <button type="button" class="res-reset" id="resetActiveBtn">Sıfırla</button>
+          </div>
+          <div class="res-body" id="resBody"></div>
+          <div style="padding:0 20px 18px;">
+            <div class="res-actions">
+              <button type="button" class="res-btn res-btn-copy" id="copyResultBtn">Sonucu Kopyala</button>
+              <a href="#" class="res-btn res-btn-wa" id="waResultBtn" target="_blank" rel="noopener">Koçumuzla Değerlendir</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="method-box" id="methodBox"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span><strong>Nova Etüt Salonu</strong> · Gültepe Mah. Aşık Veysel Bulvarı, Efa Life A Blok Altı, Batman</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="kocluk.html">Eğitim Koçluğu</a>
+        <a href="olanaklar.html">Olanaklar</a>
+        <a href="index.html#paketler">Üyelikler</a>
+        <a href="puan-hesaplama.html">Puan Hesaplama Robotu</a>
+        <a href="rehber.html">Çalışma &amp; Sınav Rehberi</a>
+        <a href="index.html#iletisim">İletişim</a>
+        <a href="kvkk.html">KVKK</a>
+      </div>
+    </div>
+    <div class="foot-sign">
+      <a class="kirkyama-sign" href="https://kirkyama.uk" target="_blank" rel="noopener noreferrer" aria-label="kırkyama. özenle sunar.">
+        <img src="assets/kirkyama-badge.png" alt="kırkyama." />
+        <span>özenle sunar.</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var WA_PHONE = '905446412172';
+  var activeExam = 'yks';
+  var kpssLevel = 'lisans';
+  var lastSummaryText = '';
+
+  // Sınav Ders Tanımları
+  var EXAMS = {
+    tyt: [
+      { id:'tyt_tr',  name:'Türkçe',          meta:'40 soru · %33 ağırlık', max:40 },
+      { id:'tyt_sos', name:'Sosyal Bilimler', meta:'20 soru · %17 ağırlık', max:20 },
+      { id:'tyt_mat', name:'Temel Matematik', meta:'40 soru · %33 ağırlık', max:40 },
+      { id:'tyt_fen', name:'Fen Bilimleri',   meta:'20 soru · %17 ağırlık', max:20 }
+    ],
+    ayt_mf: [
+      { id:'ayt_mat', name:'AYT Matematik', meta:'40 soru · SAY / EA', max:40 },
+      { id:'ayt_fiz', name:'Fizik',         meta:'14 soru · SAY', max:14 },
+      { id:'ayt_kim', name:'Kimya',         meta:'13 soru · SAY', max:13 },
+      { id:'ayt_biy', name:'Biyoloji',      meta:'13 soru · SAY', max:13 }
+    ],
+    ayt_es1: [
+      { id:'ayt_edeb', name:'Türk Dili ve Edebiyatı', meta:'24 soru · EA / SÖZ', max:24 },
+      { id:'ayt_tar1', name:'Tarih-1',                meta:'10 soru · EA / SÖZ', max:10 },
+      { id:'ayt_cog1', name:'Coğrafya-1',             meta:'6 soru · EA / SÖZ',  max:6  }
+    ],
+    ayt_sos2: [
+      { id:'ayt_tar2', name:'Tarih-2',                 meta:'11 soru · SÖZ', max:11 },
+      { id:'ayt_cog2', name:'Coğrafya-2',              meta:'11 soru · SÖZ', max:11 },
+      { id:'ayt_fel',  name:'Felsefe Grubu',           meta:'12 soru · SÖZ', max:12 },
+      { id:'ayt_din',  name:'Din Kültürü / Ek Felsefe',meta:'6 soru · SÖZ',  max:6  }
+    ],
+    ydt: [
+      { id:'ydt_dil', name:'Yabancı Dil Testi (YDT)', meta:'80 soru · DİL (%60)', max:80 }
+    ],
+    lgs: [
+      { id:'lgs_tr',  name:'Türkçe',                     meta:'20 soru · Katsayı 4', max:20, w:4, mu:9.63, sd:5.15 },
+      { id:'lgs_mat', name:'Matematik',                  meta:'20 soru · Katsayı 4', max:20, w:4, mu:6.54, sd:4.65 },
+      { id:'lgs_fen', name:'Fen Bilimleri',              meta:'20 soru · Katsayı 4', max:20, w:4, mu:8.63, sd:4.95 },
+      { id:'lgs_ink', name:'T.C. İnkılap Tarihi',        meta:'10 soru · Katsayı 1', max:10, w:1, mu:4.68, sd:2.75 },
+      { id:'lgs_din', name:'Din Kültürü ve Ahlak Bil.',  meta:'10 soru · Katsayı 1', max:10, w:1, mu:5.74, sd:2.65 },
+      { id:'lgs_ing', name:'Yabancı Dil (İngilizce)',    meta:'10 soru · Katsayı 1', max:10, w:1, mu:5.15, sd:2.95 }
+    ],
+    kpss: [
+      { id:'kpss_gy', name:'Genel Yetenek (GY)', meta:'60 soru · Türkçe (30) + Matematik (30)', max:60 },
+      { id:'kpss_gk', name:'Genel Kültür (GK)',  meta:'60 soru · Tarih + Coğrafya + Vatandaşlık', max:60 }
+    ],
+    ales: [
+      { id:'ales_say', name:'Sayısal Testi', meta:'50 soru · SAY %75 · EA %50 · SÖZ %25', max:50 },
+      { id:'ales_soz', name:'Sözel Testi',   meta:'50 soru · SÖZ %75 · EA %50 · SAY %25', max:50 }
+    ]
+  };
+
+  // KPSS ÖSYM 2024 Lisans resmi verileri + Ön Lisans/Ortaöğretim kalibrasyon parametreleri
+  var KPSS_STATS = {
+    lisans:      { label:'KPSS Lisans (B Grubu)',      code:'P3',  muGY:16.97758, sdGY:9.13483, muGK:19.53294, sdGK:10.80818 },
+    onlisans:    { label:'KPSS Ön Lisans',             code:'P93', muGY:15.80,    sdGY:9.20,    muGK:17.50,    sdGK:10.60 },
+    ortaogretim: { label:'KPSS Ortaöğretim (Lise)',    code:'P94', muGY:14.50,    sdGY:9.10,    muGK:16.20,    sdGK:10.50 }
+  };
+
+  // Durum: { id: { d: 0, y: 0 } }
+  var state = {};
+  Object.keys(EXAMS).forEach(function(group){
+    EXAMS[group].forEach(function(item){
+      state[item.id] = { d: 0, y: 0, max: item.max };
+    });
+  });
+
+  function fmt(n, digits){
+    var d = (typeof digits === 'number') ? digits : 2;
+    return Number(n || 0).toFixed(d).replace('.', ',');
+  }
+
+  function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+  function netOf(id, penalty){
+    var s = state[id];
+    if(!s) return 0;
+    return s.d - (s.y / penalty);
+  }
+
+  function renderTable(tableSelector, list, penalty){
+    var tbody = document.querySelector(tableSelector + ' tbody');
+    if(!tbody) return;
+    tbody.innerHTML = '';
+    list.forEach(function(item){
+      var tr = document.createElement('tr');
+      tr.dataset.rowId = item.id;
+      tr.innerHTML =
+        '<td><span class="lesson-name"></span><span class="lesson-meta"></span></td>' +
+        '<td><input type="number" class="num-in" min="0" max="' + item.max + '" step="1" inputmode="numeric" placeholder="0" data-id="' + item.id + '" data-kind="d" aria-label="' + item.name + ' doğru sayısı" /></td>' +
+        '<td><input type="number" class="num-in" min="0" max="' + item.max + '" step="1" inputmode="numeric" placeholder="0" data-id="' + item.id + '" data-kind="y" aria-label="' + item.name + ' yanlış sayısı" /></td>' +
+        '<td class="col-blank blank-cell" data-blank="' + item.id + '">' + item.max + '</td>' +
+        '<td><span class="net-pill" data-net="' + item.id + '">0,00</span></td>';
+      tr.querySelector('.lesson-name').textContent = item.name;
+      tr.querySelector('.lesson-meta').textContent = item.meta;
+
+      tr.querySelectorAll('input').forEach(function(inp){
+        inp.addEventListener('input', function(){
+          var id = inp.dataset.id;
+          var kind = inp.dataset.kind;
+          var other = (kind === 'd') ? 'y' : 'd';
+          var raw = Math.floor(Number(inp.value) || 0);
+          var val = clamp(raw, 0, state[id].max);
+          state[id][kind] = val;
+          // Doğru + Yanlış soru sayısını aşamaz
+          if(state[id].d + state[id].y > state[id].max){
+            state[id][other] = Math.max(0, state[id].max - val);
+            var otherEl = tr.querySelector('input[data-kind="' + other + '"]');
+            if(otherEl) otherEl.value = state[id][other] ? String(state[id][other]) : '';
+          }
+          if(inp.value !== '' && String(val) !== inp.value){
+            inp.value = val ? String(val) : '';
+          }
+          updateRowUI(id, penalty);
+          recalculate();
+        });
+      });
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  function updateRowUI(id, penalty){
+    var s = state[id];
+    var blank = Math.max(0, s.max - s.d - s.y);
+    var net = s.d - (s.y / penalty);
+    var bEl = document.querySelector('[data-blank="' + id + '"]');
+    var nEl = document.querySelector('[data-net="' + id + '"]');
+    if(bEl) bEl.textContent = String(blank);
+    if(nEl){
+      nEl.textContent = fmt(net, 2);
+      nEl.classList.toggle('neg', net < 0);
+    }
+  }
+
+  // OBP çift yönlü senkronizasyon
+  var dipEl = document.getElementById('yksDiploma');
+  var obpEl = document.getElementById('yksObp');
+  var kirikEl = document.getElementById('yksKirikObp');
+  var lgsDinMuafEl = document.getElementById('lgsDinMuaf');
+
+  dipEl.addEventListener('input', function(){
+    var d = clamp(Number(dipEl.value) || 50, 50, 100);
+    obpEl.value = (d * 5).toFixed(1).replace(/\.0$/, '');
+    recalculate();
+  });
+  obpEl.addEventListener('input', function(){
+    var o = clamp(Number(obpEl.value) || 250, 250, 500);
+    dipEl.value = (o / 5).toFixed(1).replace(/\.0$/, '');
+    recalculate();
+  });
+  kirikEl.addEventListener('change', recalculate);
+  lgsDinMuafEl.addEventListener('change', function(){
+    var row = document.querySelector('tr[data-row-id="lgs_din"]');
+    if(row){
+      row.style.opacity = lgsDinMuafEl.checked ? '.42' : '1';
+      row.querySelectorAll('input').forEach(function(el){ el.disabled = lgsDinMuafEl.checked; });
+    }
+    recalculate();
+  });
+
+  // Tabloları çiz
+  renderTable('#tbl-tyt',      EXAMS.tyt,      4);
+  renderTable('#tbl-ayt-mf',   EXAMS.ayt_mf,   4);
+  renderTable('#tbl-ayt-es1',  EXAMS.ayt_es1,  4);
+  renderTable('#tbl-ayt-sos2', EXAMS.ayt_sos2, 4);
+  renderTable('#tbl-ydt',      EXAMS.ydt,      4);
+  renderTable('#tbl-lgs',      EXAMS.lgs,      3);
+  renderTable('#tbl-kpss',     EXAMS.kpss,     4);
+  renderTable('#tbl-ales',     EXAMS.ales,     4);
+
+  // ================= HESAPLAMA MOTORLARI =================
+
+  function calcYKS(){
+    var tr  = netOf('tyt_tr', 4);
+    var sos = netOf('tyt_sos', 4);
+    var mat = netOf('tyt_mat', 4);
+    var fen = netOf('tyt_fen', 4);
+    var tytNet = tr + sos + mat + fen;
+
+    var aMat  = netOf('ayt_mat', 4);
+    var aFiz  = netOf('ayt_fiz', 4);
+    var aKim  = netOf('ayt_kim', 4);
+    var aBiy  = netOf('ayt_biy', 4);
+    var aFen  = aFiz + aKim + aBiy;
+
+    var aEdeb = netOf('ayt_edeb', 4);
+    var aTar1 = netOf('ayt_tar1', 4);
+    var aCog1 = netOf('ayt_cog1', 4);
+    var aEs1  = aEdeb + aTar1 + aCog1;
+
+    var aTar2 = netOf('ayt_tar2', 4);
+    var aCog2 = netOf('ayt_cog2', 4);
+    var aFel  = netOf('ayt_fel', 4);
+    var aDin  = netOf('ayt_din', 4);
+    var aSos2 = aTar2 + aCog2 + aFel + aDin;
+
+    var ydt   = netOf('ydt_dil', 4);
+
+    // Özet akordiyon etiketleri
+    document.getElementById('sum-ayt-say').textContent  = fmt(aMat + aFen, 2) + ' Net';
+    document.getElementById('sum-ayt-ea').textContent   = fmt(aEs1, 2) + ' Net';
+    document.getElementById('sum-ayt-soz2').textContent = fmt(aSos2, 2) + ' Net';
+    document.getElementById('sum-ydt').textContent      = fmt(ydt, 2) + ' Net';
+
+    // OBP
+    var obpRaw = clamp(Number(obpEl.value) || 250, 250, 500);
+    var obpAdd = obpRaw * (kirikEl.checked ? 0.06 : 0.12);
+
+    // ÖSYM 0,5 net kuralları
+    var tytOk = (tr >= 0.5 || mat >= 0.5);
+    var sayOk = tytOk && (aMat >= 0.5 || aFen >= 0.5);
+    var eaOk  = tytOk && (aMat >= 0.5 || aEs1 >= 0.5);
+    var sozOk = tytOk && (aEs1 >= 0.5 || aSos2 >= 0.5);
+    var dilOk = tytOk && (ydt >= 0.5);
+
+    // ÖSYM ağırlık oranlarına tam ölçekli (100 - 500) referans katsayıları
+    var tytHam = tytOk ? clamp(100 + 3.30 * tr + 3.40 * sos + 3.30 * mat + 3.40 * fen, 100, 500) : null;
+    var tyt40  = 1.32 * tr + 1.36 * sos + 1.32 * mat + 1.36 * fen;
+
+    var sayHam = sayOk ? clamp(100 + tyt40 + 3.00 * aMat + 2.85 * aFiz + 3.07 * aKim + 3.0915 * aBiy, 100, 500) : null;
+    var eaHam  = eaOk  ? clamp(100 + tyt40 + 3.00 * aMat + 3.00 * aEdeb + 2.80 * aTar1 + 3.3333 * aCog1, 100, 500) : null;
+    var sozHam = sozOk ? clamp(100 + tyt40 + 2.00 * aEdeb + 1.87 * aTar1 + 2.2167 * aCog1 + 4.00 * aTar2 + 3.95 * aCog2 + 4.00 * aFel + 4.0917 * aDin, 100, 500) : null;
+    var dilHam = dilOk ? clamp(100 + tyt40 + 3.00 * ydt, 100, 500) : null;
+
+    var rows = [
+      { code:'TYT', desc:'Ön Lisans (2 Yıllık)', ham:tytHam, yer:tytHam !== null ? tytHam + obpAdd : null },
+      { code:'SAY', desc:'Sayısal (TYT %40 + AYT %60)', ham:sayHam, yer:sayHam !== null ? sayHam + obpAdd : null },
+      { code:'EA',  desc:'Eşit Ağırlık (TYT %40 + AYT %60)', ham:eaHam, yer:eaHam !== null ? eaHam + obpAdd : null },
+      { code:'SÖZ', desc:'Sözel (TYT %40 + AYT %60)', ham:sozHam, yer:sozHam !== null ? sozHam + obpAdd : null },
+      { code:'DİL', desc:'Yabancı Dil (TYT %40 + YDT %60)', ham:dilHam, yer:dilHam !== null ? dilHam + obpAdd : null }
+    ];
+
+    document.getElementById('resBadge').textContent = 'ÖSYM · YKS SONUÇ ÖZETİ';
+    document.getElementById('resTitle').textContent = 'Tahmini YKS Puanları';
+
+    var html = '';
+    html += '<div class="net-summary">' +
+      '<div class="ns-chip"><span>TYT Toplam Net</span><strong>' + fmt(tytNet, 2) + ' / 120</strong></div>' +
+      '<div class="ns-chip"><span>OBP Katkısı</span><strong>+' + fmt(obpAdd, 2) + '</strong></div>' +
+    '</div>';
+
+    if(!tytOk){
+      html += '<div class="rule-alert">ÖSYM kuralı gereği TYT puanının hesaplanması için <strong>Türkçe</strong> veya <strong>Temel Matematik</strong> testlerinin en az birinden <strong>0,5 net</strong> yapılmalıdır.</div>';
+    }
+
+    html += '<div class="score-rows">' +
+      '<div class="score-row head"><span>Puan Türü</span><span>Ham</span><span>Yerleştirme</span></div>';
+    rows.forEach(function(r){
+      html += '<div class="score-row">' +
+        '<div class="sr-name">' + r.code + '<small>' + r.desc + '</small></div>' +
+        (r.ham !== null
+          ? '<span class="sr-num dim">' + fmt(r.ham, 3) + '</span><span class="sr-num hi">' + fmt(r.yer, 3) + '</span>'
+          : '<span class="sr-na">—</span><span class="sr-na">0,5 net şartı</span>') +
+      '</div>';
+    });
+    html += '</div>';
+
+    document.getElementById('resBody').innerHTML = html;
+
+    document.getElementById('methodBox').innerHTML =
+      '<strong>YKS Hesaplama Kuralları (ÖSYM):</strong>' +
+      '<ul>' +
+        '<li>Tüm oturumlarda <strong>4 yanlış 1 doğruyu</strong> götürür. Baraj puanı (150/180) yoktur; ancak ilgili testlerden en az <strong>0,5 net</strong> şartı aranır.</li>' +
+        '<li>Lisans puanlarında (SAY, EA, SÖZ, DİL) TYT <strong>%40</strong>, AYT/YDT <strong>%60</strong> etkilidir.</li>' +
+        '<li>OBP, diploma notunun 5 katıdır ve normalde <strong>0,12</strong> (kırık OBP’de <strong>0,06</strong>) ile çarpılarak yerleştirme puanına eklenir.</li>' +
+        '<li>Resmî puanlar her yılın Türkiye ortalaması ve standart sapmasına göre ÖSYM tarafından belirlendiği için sonuçlar tahmini referanstır.</li>' +
+      '</ul>';
+
+    var summaryLines = ['Nova Etüt Salonu — YKS Tahmini Puan Özeti', 'TYT Net: ' + fmt(tytNet, 2) + ' (Tr:' + fmt(tr) + ', Sos:' + fmt(sos) + ', Mat:' + fmt(mat) + ', Fen:' + fmt(fen) + ')', 'OBP Katkısı: +' + fmt(obpAdd, 2) + (kirikEl.checked ? ' (Kırık OBP)' : '')];
+    rows.forEach(function(r){
+      if(r.yer !== null) summaryLines.push(r.code + ': Ham ' + fmt(r.ham, 2) + ' | Yerleştirme ' + fmt(r.yer, 2));
+    });
+    lastSummaryText = summaryLines.join('\n');
+  }
+
+  function calcLGS(){
+    var muaf = lgsDinMuafEl.checked;
+    var activeLessons = EXAMS.lgs.filter(function(l){ return !(muaf && l.id === 'lgs_din'); });
+    var totalNet = 0, totalMax = 0;
+    var tasp = 0, tmax = 0, tmin = 0;
+    var anyInput = false;
+
+    var bars = [];
+    activeLessons.forEach(function(l){
+      var s = state[l.id];
+      if(s.d > 0 || s.y > 0) anyInput = true;
+      var n = netOf(l.id, 3);
+      totalNet += n;
+      totalMax += l.max;
+
+      var sp    = 50 + 10 * ((n - l.mu) / l.sd);
+      var spMax = 50 + 10 * ((l.max - l.mu) / l.sd);
+      var spMin = 50 + 10 * (((-l.max / 3) - l.mu) / l.sd);
+      tasp += l.w * sp;
+      tmax += l.w * spMax;
+      tmin += l.w * spMin;
+
+      bars.push({ name: l.name, net: n, max: l.max, pct: clamp((Math.max(0, n) / l.max) * 100, 0, 100) });
+    });
+
+    var msp = clamp(100 + (400 * (tasp - tmin) / (tmax - tmin)), 100, 500);
+
+    // Tahmini yüzdelik dilim bandı (2024 MEB dağılım referansı, kesinlik iddiası olmadan aralık verir)
+    var band = 'Net girerek tahmini puanı gör';
+    if(anyInput){
+      if(msp >= 485) band = 'Yaklaşık %0,1 – %0,8 bandı';
+      else if(msp >= 465) band = 'Yaklaşık %0,8 – %2,5 bandı';
+      else if(msp >= 440) band = 'Yaklaşık %2,5 – %5,5 bandı';
+      else if(msp >= 410) band = 'Yaklaşık %5,5 – %10 bandı';
+      else if(msp >= 375) band = 'Yaklaşık %10 – %17 bandı';
+      else if(msp >= 330) band = 'Yaklaşık %17 – %28 bandı';
+      else band = 'Yaklaşık %28 ve üzeri bandı';
+    }
+
+    document.getElementById('resBadge').textContent = 'MEB · LGS SONUÇ ÖZETİ';
+    document.getElementById('resTitle').textContent = 'Merkezî Sınav Puanı (MSP)';
+
+    var html = '';
+    html += '<div class="score-hero">' +
+      '<div><div class="sh-lbl">Tahmini LGS Puanı</div><div class="sh-sub">' + band + '</div></div>' +
+      '<div class="sh-val">' + fmt(msp, 3) + '</div>' +
+    '</div>';
+
+    html += '<div class="net-summary">' +
+      '<div class="ns-chip"><span>Toplam Net</span><strong>' + fmt(totalNet, 2) + ' / ' + totalMax + '</strong></div>' +
+      '<div class="ns-chip"><span>Puan Aralığı</span><strong>100 – 500</strong></div>' +
+    '</div>';
+
+    html += '<div class="bar-list">';
+    bars.forEach(function(b){
+      html += '<div class="bar-item">' +
+        '<div class="bar-item-top"><span>' + b.name + '</span><strong>' + fmt(b.net, 2) + ' / ' + b.max + '</strong></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + b.pct.toFixed(1) + '%"></div></div>' +
+      '</div>';
+    });
+    html += '</div>';
+
+    document.getElementById('resBody').innerHTML = html;
+
+    document.getElementById('methodBox').innerHTML =
+      '<strong>LGS Hesaplama Kuralları (MEB):</strong>' +
+      '<ul>' +
+        '<li>MEB kuralına göre <strong>3 yanlış 1 doğruyu</strong> götürür (boşlar puanı etkilemez).</li>' +
+        '<li><strong>Türkçe, Matematik ve Fen Bilimleri</strong> derslerinin ağırlık katsayısı <strong>4</strong>; İnkılap Tarihi, Din Kültürü ve Yabancı Dil derslerinin katsayısı <strong>1</strong>’dir.</li>' +
+        '<li>Hesaplama, MEB’in standart puan (TASP → 100–500 MSP) formülü ve 2024 MEB Türkiye ders ortalamaları referans alınarak yapılır. Yıllık standart sapma değişimleri nedeniyle sonuçlar tahminidir.</li>' +
+      '</ul>';
+
+    lastSummaryText = 'Nova Etüt Salonu — LGS Tahmini Puan Özeti\nToplam Net: ' + fmt(totalNet, 2) + ' / ' + totalMax + '\nTahmini LGS Puanı: ' + fmt(msp, 3) + ' (' + band + ')';
+  }
+
+  function osym100Score(n1, n2, max1, max2, mu1, sd1, mu2, sd2, w1, w2, S){
+    var sp1 = 50 + 10 * ((n1 - mu1) / sd1);
+    var sp2 = 50 + 10 * ((n2 - mu2) / sd2);
+    var ap = w1 * sp1 + w2 * sp2;
+    var maxAp = w1 * (50 + 10 * ((max1 - mu1) / sd1)) + w2 * (50 + 10 * ((max2 - mu2) / sd2));
+    var X = 50;
+    var score = 70 + 30 * ((2 * (ap - X) - S) / (2 * (maxAp - X) - S));
+    return clamp(score, 0, 100);
+  }
+
+  function calcKPSS(){
+    var gy = netOf('kpss_gy', 4);
+    var gk = netOf('kpss_gk', 4);
+    var tot = gy + gk;
+    var cfg = KPSS_STATS[kpssLevel];
+    var eligible = (gy >= 1 && gk >= 1);
+
+    var mainScore = eligible ? osym100Score(gy, gk, 60, 60, cfg.muGY, cfg.sdGY, cfg.muGK, cfg.sdGK, 0.50, 0.50, 8.6) : null;
+    var p1Score   = (eligible && kpssLevel === 'lisans') ? osym100Score(gy, gk, 60, 60, cfg.muGY, cfg.sdGY, cfg.muGK, cfg.sdGK, 0.70, 0.30, 8.7) : null;
+    var p2Score   = (eligible && kpssLevel === 'lisans') ? osym100Score(gy, gk, 60, 60, cfg.muGY, cfg.sdGY, cfg.muGK, cfg.sdGK, 0.60, 0.40, 8.65) : null;
+
+    document.getElementById('resBadge').textContent = 'ÖSYM · ' + cfg.label.toUpperCase();
+    document.getElementById('resTitle').textContent = 'Tahmini KPSS ' + cfg.code + ' Puanı';
+
+    var html = '';
+    html += '<div class="score-hero">' +
+      '<div><div class="sh-lbl">KPSS ' + cfg.code + ' (%50 GY · %50 GK)</div><div class="sh-sub">' + (eligible ? (mainScore >= 70 ? '70 puan baraj referansının üzerinde' : '70 puan merkezi baraj referansının altında') : 'Her iki testten en az 1 net gerekir') + '</div></div>' +
+      '<div class="sh-val">' + (eligible ? fmt(mainScore, 3) : '—') + '</div>' +
+    '</div>';
+
+    html += '<div class="net-summary">' +
+      '<div class="ns-chip"><span>Genel Yetenek</span><strong>' + fmt(gy, 2) + ' / 60</strong></div>' +
+      '<div class="ns-chip"><span>Genel Kültür</span><strong>' + fmt(gk, 2) + ' / 60</strong></div>' +
+      '<div class="ns-chip"><span>Toplam Net</span><strong>' + fmt(tot, 2) + ' / 120</strong></div>' +
+    '</div>';
+
+    if(!eligible){
+      html += '<div class="rule-alert">ÖSYM KPSS kuralına göre puan hesaplanabilmesi için hem <strong>Genel Yetenek</strong> hem <strong>Genel Kültür</strong> testinden en az <strong>1 net</strong> yapılmalıdır.</div>';
+    } else if(kpssLevel === 'lisans'){
+      html += '<div class="score-rows">' +
+        '<div class="score-row head"><span>Lisans Puan Türü</span><span>Ağırlık</span><span>Tahmini</span></div>' +
+        '<div class="score-row"><div class="sr-name">KPSS P3<small>B Grubu Memurluk</small></div><span class="sr-num dim">%50 / %50</span><span class="sr-num hi">' + fmt(mainScore, 3) + '</span></div>' +
+        '<div class="score-row"><div class="sr-name">KPSS P1<small>Sayısal Ağırlıklı</small></div><span class="sr-num dim">%70 / %30</span><span class="sr-num dim">' + fmt(p1Score, 3) + '</span></div>' +
+        '<div class="score-row"><div class="sr-name">KPSS P2<small>Dengeli Sayısal</small></div><span class="sr-num dim">%60 / %40</span><span class="sr-num dim">' + fmt(p2Score, 3) + '</span></div>' +
+      '</div>';
+    } else {
+      html += '<div class="rule-alert ok">Merkezi B grubu atamalarında taban puanlar kadroya göre değişir; kurumların çoğunda genel başvuru barajı <strong>70 puan</strong> olarak uygulanır.</div>';
+    }
+
+    document.getElementById('resBody').innerHTML = html;
+
+    document.getElementById('methodBox').innerHTML =
+      '<strong>KPSS Hesaplama Kuralları (ÖSYM):</strong>' +
+      '<ul>' +
+        '<li><strong>4 yanlış 1 doğruyu</strong> götürür. P3, P93 ve P94 puanlarında Genel Yetenek ve Genel Kültür eşit (<strong>%50 – %50</strong>) ağırlıktadır.</li>' +
+        '<li>ÖSYM’nin resmî standart puan (ASP) ve 70 tabanlı 100’lük ölçekleme formülü uygulanır.</li>' +
+        '<li>Lisans hesaplamasında ÖSYM’nin yayımladığı <strong>2024 KPSS Lisans</strong> test ortalamaları (GY: 16,98 · GK: 19,53) ve standart sapmaları baz alınmıştır. Ön Lisans ve Ortaöğretim ise geçmiş yıl dağılım kalibrasyonlarıyla tahmini hesaplanır.</li>' +
+      '</ul>';
+
+    lastSummaryText = 'Nova Etüt Salonu — ' + cfg.label + ' Tahmini Puan Özeti\nGY Net: ' + fmt(gy, 2) + ' | GK Net: ' + fmt(gk, 2) + ' | Toplam: ' + fmt(tot, 2) + '\nKPSS ' + cfg.code + ': ' + (eligible ? fmt(mainScore, 3) : 'Hesaplanmadı (min. 1 net şartı)');
+  }
+
+  function calcALES(){
+    var say = netOf('ales_say', 4);
+    var soz = netOf('ales_soz', 4);
+    var tot = say + soz;
+    var anyInput = (state.ales_say.d > 0 || state.ales_say.y > 0 || state.ales_soz.d > 0 || state.ales_soz.y > 0);
+    var eligible = (say >= 0.5 || soz >= 0.5);
+
+    var muSay = 17.07, sdSay = 12.01, muSoz = 27.82, sdSoz = 9.74;
+    var pSay = eligible ? osym100Score(say, soz, 50, 50, muSay, sdSay, muSoz, sdSoz, 0.75, 0.25, 8.5) : null;
+    var pEa  = eligible ? osym100Score(say, soz, 50, 50, muSay, sdSay, muSoz, sdSoz, 0.50, 0.50, 8.5) : null;
+    var pSoz = eligible ? osym100Score(say, soz, 50, 50, muSay, sdSay, muSoz, sdSoz, 0.25, 0.75, 8.5) : null;
+
+    document.getElementById('resBadge').textContent = 'ÖSYM · ALES SONUÇ ÖZETİ';
+    document.getElementById('resTitle').textContent = 'Tahmini ALES Puanları';
+
+    var html = '';
+    html += '<div class="net-summary">' +
+      '<div class="ns-chip"><span>Sayısal Net</span><strong>' + fmt(say, 2) + ' / 50</strong></div>' +
+      '<div class="ns-chip"><span>Sözel Net</span><strong>' + fmt(soz, 2) + ' / 50</strong></div>' +
+      '<div class="ns-chip"><span>Toplam Net</span><strong>' + fmt(tot, 2) + ' / 100</strong></div>' +
+    '</div>';
+
+    if(!eligible){
+      html += '<div class="rule-alert">' + (anyInput ? 'ALES puanının hesaplanabilmesi için en az bir testten 0,5 veya üzeri net yapılmalıdır.' : 'Sayısal ve Sözel doğru/yanlış sayılarını girerek SAY, EA ve SÖZ puanlarını gör.') + '</div>';
+    }
+
+    html += '<div class="score-rows">' +
+      '<div class="score-row head"><span>ALES Puan Türü</span><span>Ağırlık</span><span>Tahmini</span></div>' +
+      '<div class="score-row"><div class="sr-name">ALES-SAY<small>Mühendislik, Fen, Sağlık</small></div><span class="sr-num dim">%75 / %25</span>' + (pSay !== null ? '<span class="sr-num hi">' + fmt(pSay, 3) + '</span>' : '<span class="sr-na">—</span>') + '</div>' +
+      '<div class="score-row"><div class="sr-name">ALES-EA<small>İktisat, İşletme, Psikoloji</small></div><span class="sr-num dim">%50 / %50</span>' + (pEa !== null ? '<span class="sr-num hi">' + fmt(pEa, 3) + '</span>' : '<span class="sr-na">—</span>') + '</div>' +
+      '<div class="score-row"><div class="sr-name">ALES-SÖZ<small>Edebiyat, Tarih, Hukuk</small></div><span class="sr-num dim">%25 / %75</span>' + (pSoz !== null ? '<span class="sr-num hi">' + fmt(pSoz, 3) + '</span>' : '<span class="sr-na">—</span>') + '</div>' +
+    '</div>';
+
+    if(eligible){
+      var maxP = Math.max(pSay, pEa, pSoz);
+      var statusMsg = maxP >= 80
+        ? 'En yüksek puanınız 80+ (Tezli YL, Akademik Kadro ve Lisans Üzeri Doktora alt sınırlarını karşılıyor).'
+        : (maxP >= 70
+          ? 'En yüksek puanınız 70+ (Tezli Yüksek Lisans ve Akademik Kadro alt sınırlarını karşılıyor).'
+          : (maxP >= 55
+            ? 'En yüksek puanınız 55+ (Tezli Yüksek Lisans genel alt sınırını karşılıyor; akademik kadro için 70 gerekir).'
+            : 'Genel Tezli Yüksek Lisans alt sınırı 55, akademik kadro alt sınırı 70 puandır.'));
+      html += '<div class="rule-alert ' + (maxP >= 70 ? 'ok' : '') + '">' + statusMsg + '</div>';
+    }
+
+    document.getElementById('resBody').innerHTML = html;
+
+    document.getElementById('methodBox').innerHTML =
+      '<strong>ALES Hesaplama Kuralları (ÖSYM):</strong>' +
+      '<ul>' +
+        '<li><strong>4 yanlış 1 doğruyu</strong> götürür. Tek oturumda 50 Sayısal + 50 Sözel toplam 100 soru üzerinden 3 puan türü üretilir.</li>' +
+        '<li>Test ağırlıkları: <strong>SAY</strong> (%75 Say / %25 Söz), <strong>EA</strong> (%50 / %50), <strong>SÖZ</strong> (%25 Say / %75 Söz).</li>' +
+        '<li>ÖSYM her ALES oturumu için ayrı ortalama/standart sapma ilan etmediğinden, resmî 70 tabanlı 100’lük formül tarihsel dağılım parametreleriyle uygulanır.</li>' +
+      '</ul>';
+
+    lastSummaryText = 'Nova Etüt Salonu — ALES Tahmini Puan Özeti\nSayısal Net: ' + fmt(say, 2) + ' | Sözel Net: ' + fmt(soz, 2) +
+      (eligible ? ('\nALES-SAY: ' + fmt(pSay, 3) + '\nALES-EA: ' + fmt(pEa, 3) + '\nALES-SÖZ: ' + fmt(pSoz, 3)) : '\n(Henüz net girilmedi)');
+  }
+
+  function recalculate(){
+    if(activeExam === 'yks') calcYKS();
+    else if(activeExam === 'lgs') calcLGS();
+    else if(activeExam === 'kpss') calcKPSS();
+    else if(activeExam === 'ales') calcALES();
+
+    var waBtn = document.getElementById('waResultBtn');
+    if(waBtn){
+      var msg = 'Merhaba Nova Etüt Salonu, puan hesaplama robotundaki deneme sonucumu koçluk görüşmesi için paylaşmak istiyorum:\n\n' + lastSummaryText;
+      waBtn.href = 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(msg);
+    }
+  }
+
+  // Sınav sekmesi değiştirme
+  function setExam(name){
+    if(['yks','lgs','kpss','ales'].indexOf(name) === -1) name = 'yks';
+    activeExam = name;
+    document.querySelectorAll('.exam-tab').forEach(function(btn){
+      var on = (btn.dataset.exam === name);
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+    document.querySelectorAll('.exam-pane').forEach(function(p){
+      p.hidden = (p.id !== 'pane-' + name);
+    });
+    if(history.replaceState) history.replaceState(null, '', '#' + name);
+    recalculate();
+  }
+
+  document.querySelectorAll('.exam-tab').forEach(function(btn){
+    btn.addEventListener('click', function(){ setExam(btn.dataset.exam); });
+  });
+
+  // KPSS düzey seçici
+  document.querySelectorAll('#kpssLevelPills .sub-pill').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      kpssLevel = btn.dataset.kpss;
+      document.querySelectorAll('#kpssLevelPills .sub-pill').forEach(function(b){
+        b.classList.toggle('active', b === btn);
+      });
+      recalculate();
+    });
+  });
+
+  // Aktif sınavı sıfırla
+  document.getElementById('resetActiveBtn').addEventListener('click', function(){
+    var groups = activeExam === 'yks' ? ['tyt','ayt_mf','ayt_es1','ayt_sos2','ydt']
+      : activeExam === 'lgs' ? ['lgs']
+      : activeExam === 'kpss' ? ['kpss'] : ['ales'];
+    var pen = (activeExam === 'lgs') ? 3 : 4;
+    groups.forEach(function(g){
+      EXAMS[g].forEach(function(item){
+        state[item.id].d = 0;
+        state[item.id].y = 0;
+        var row = document.querySelector('tr[data-row-id="' + item.id + '"]');
+        if(row){
+          row.querySelectorAll('input').forEach(function(inp){ inp.value = ''; });
+        }
+        updateRowUI(item.id, pen);
+      });
+    });
+    if(activeExam === 'yks'){
+      dipEl.value = '85'; obpEl.value = '425'; kirikEl.checked = false;
+    }
+    if(activeExam === 'lgs'){
+      lgsDinMuafEl.checked = false;
+      var row = document.querySelector('tr[data-row-id="lgs_din"]');
+      if(row){ row.style.opacity = '1'; row.querySelectorAll('input').forEach(function(el){ el.disabled = false; }); }
+    }
+    recalculate();
+  });
+
+  // Sonucu kopyala
+  var copyBtn = document.getElementById('copyResultBtn');
+  copyBtn.addEventListener('click', function(){
+    try{
+      navigator.clipboard.writeText(lastSummaryText).then(function(){
+        var old = copyBtn.textContent;
+        copyBtn.textContent = 'Kopyalandı ✓';
+        setTimeout(function(){ copyBtn.textContent = old; }, 1800);
+      });
+    }catch(e){}
+  });
+
+  // Hash ile doğrudan sekme açma (#lgs, #kpss, #ales, #yks)
+  var initialHash = (location.hash || '').replace('#', '').toLowerCase();
+  setExam(initialHash || 'yks');
+
+  (function(){
+    var toggle = document.getElementById('navToggle');
+    var menu = document.getElementById('mobileMenu');
+    if(!toggle || !menu) return;
+    toggle.addEventListener('click', function(){
+      var open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    menu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+})();
+</script>
+
+<script src="site-sync.js"></script>
+</body>
+</html>

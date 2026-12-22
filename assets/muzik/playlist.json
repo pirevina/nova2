@@ -1,0 +1,266 @@
+[
+  {
+    "id": 1,
+    "title": "Alone Two Days Ago",
+    "src": "assets/muzik/01-alone-two-days-ago.mp3",
+    "duration": 249
+  },
+  {
+    "id": 2,
+    "title": "Arnor",
+    "src": "assets/muzik/02-arnor.mp3",
+    "duration": 672
+  },
+  {
+    "id": 3,
+    "title": "Awakening Dew",
+    "src": "assets/muzik/03-awakening-dew.mp3",
+    "duration": 141
+  },
+  {
+    "id": 4,
+    "title": "Balynt Afternoon",
+    "src": "assets/muzik/04-balynt-afternoon.mp3",
+    "duration": 93
+  },
+  {
+    "id": 5,
+    "title": "Braveheart",
+    "src": "assets/muzik/05-braveheart.mp3",
+    "duration": 138
+  },
+  {
+    "id": 6,
+    "title": "City Life",
+    "src": "assets/muzik/06-city-life.mp3",
+    "duration": 221
+  },
+  {
+    "id": 7,
+    "title": "Colorful Flowers",
+    "src": "assets/muzik/07-colorful-flowers.mp3",
+    "duration": 243
+  },
+  {
+    "id": 8,
+    "title": "Cozy Place Chill Background Music",
+    "src": "assets/muzik/08-cozy-place-chill-background-music.mp3",
+    "duration": 236
+  },
+  {
+    "id": 9,
+    "title": "Daydreams",
+    "src": "assets/muzik/09-daydreams.mp3",
+    "duration": 202
+  },
+  {
+    "id": 10,
+    "title": "Embrace",
+    "src": "assets/muzik/10-embrace.mp3",
+    "duration": 276
+  },
+  {
+    "id": 11,
+    "title": "Evening Improvisation with Ethera",
+    "src": "assets/muzik/11-evening-improvisation-with-ethera.mp3",
+    "duration": 169
+  },
+  {
+    "id": 12,
+    "title": "Ghostrifter Official Purple Dream",
+    "src": "assets/muzik/12-ghostrifter-official-purple-dream.mp3",
+    "duration": 134
+  },
+  {
+    "id": 13,
+    "title": "Golden Hour",
+    "src": "assets/muzik/13-golden-hour.mp3",
+    "duration": 194
+  },
+  {
+    "id": 14,
+    "title": "Hope Emotional Soundtrack",
+    "src": "assets/muzik/14-hope-emotional-soundtrack.mp3",
+    "duration": 150
+  },
+  {
+    "id": 15,
+    "title": "Ice Palace",
+    "src": "assets/muzik/15-ice-palace.mp3",
+    "duration": 174
+  },
+  {
+    "id": 16,
+    "title": "Illusions",
+    "src": "assets/muzik/16-illusions.mp3",
+    "duration": 226
+  },
+  {
+    "id": 17,
+    "title": "Late at Night",
+    "src": "assets/muzik/17-late-at-night.mp3",
+    "duration": 216
+  },
+  {
+    "id": 18,
+    "title": "Magical Moments",
+    "src": "assets/muzik/18-magical-moments.mp3",
+    "duration": 151
+  },
+  {
+    "id": 19,
+    "title": "Memories of Spring",
+    "src": "assets/muzik/19-memories-of-spring.mp3",
+    "duration": 263
+  },
+  {
+    "id": 20,
+    "title": "Morning Routine Lofi Study Music",
+    "src": "assets/muzik/20-morning-routine-lofi-study-music.mp3",
+    "duration": 120
+  },
+  {
+    "id": 21,
+    "title": "November Sunrise",
+    "src": "assets/muzik/21-november-sunrise.mp3",
+    "duration": 140
+  },
+  {
+    "id": 22,
+    "title": "On Hold for You",
+    "src": "assets/muzik/22-on-hold-for-you.mp3",
+    "duration": 218
+  },
+  {
+    "id": 23,
+    "title": "On My Way Lofi Study Music",
+    "src": "assets/muzik/23-on-my-way-lofi-study-music.mp3",
+    "duration": 142
+  },
+  {
+    "id": 24,
+    "title": "RELAX LOFI",
+    "src": "assets/muzik/24-relax-lofi.mp3",
+    "duration": 163
+  },
+  {
+    "id": 25,
+    "title": "Sakura Girl Sweet Memories",
+    "src": "assets/muzik/25-sakura-girl-sweet-memories.mp3",
+    "duration": 202
+  },
+  {
+    "id": 26,
+    "title": "Skylines Long Version",
+    "src": "assets/muzik/26-skylines-long-version.mp3",
+    "duration": 185
+  },
+  {
+    "id": 27,
+    "title": "Snown",
+    "src": "assets/muzik/27-snown.mp3",
+    "duration": 154
+  },
+  {
+    "id": 28,
+    "title": "Sonder",
+    "src": "assets/muzik/28-sonder.mp3",
+    "duration": 189
+  },
+  {
+    "id": 29,
+    "title": "Spring",
+    "src": "assets/muzik/29-spring.mp3",
+    "duration": 169
+  },
+  {
+    "id": 30,
+    "title": "Stratosphere",
+    "src": "assets/muzik/30-stratosphere.mp3",
+    "duration": 171
+  },
+  {
+    "id": 31,
+    "title": "Study and Relax",
+    "src": "assets/muzik/31-study-and-relax.mp3",
+    "duration": 223
+  },
+  {
+    "id": 32,
+    "title": "Sunset Landscape",
+    "src": "assets/muzik/32-sunset-landscape.mp3",
+    "duration": 147
+  },
+  {
+    "id": 33,
+    "title": "The Edge of Something",
+    "src": "assets/muzik/33-the-edge-of-something.mp3",
+    "duration": 355
+  },
+  {
+    "id": 34,
+    "title": "Transcendence",
+    "src": "assets/muzik/34-transcendence.mp3",
+    "duration": 822
+  },
+  {
+    "id": 35,
+    "title": "When I Was a Boy",
+    "src": "assets/muzik/35-when-i-was-a-boy.mp3",
+    "duration": 193
+  },
+  {
+    "id": 36,
+    "title": "Where Are We",
+    "src": "assets/muzik/36-where-are-we.mp3",
+    "duration": 133
+  },
+  {
+    "id": 37,
+    "title": "Winter Night",
+    "src": "assets/muzik/37-winter-night.mp3",
+    "duration": 159
+  },
+  {
+    "id": 38,
+    "title": "Wintry",
+    "src": "assets/muzik/38-wintry.mp3",
+    "duration": 161
+  },
+  {
+    "id": 39,
+    "title": "Afraid of Expressing Myself",
+    "src": "assets/muzik/39-afraid-of-expressing-myself.mp3",
+    "duration": 201
+  },
+  {
+    "id": 40,
+    "title": "Alex Productions Soft Lo Fi Beat Girl",
+    "src": "assets/muzik/40-alex-productions-soft-lo-fi-beat-girl.mp3",
+    "duration": 223
+  },
+  {
+    "id": 41,
+    "title": "Echoes in Blue by Tokyo Music Walker",
+    "src": "assets/muzik/41-echoes-in-blue-by-tokyo-music-walker.mp3",
+    "duration": 153
+  },
+  {
+    "id": 42,
+    "title": "Sb Adriftamonginfinitestars",
+    "src": "assets/muzik/42-sb-adriftamonginfinitestars.mp3",
+    "duration": 405
+  },
+  {
+    "id": 43,
+    "title": "Scott Buckley Jul",
+    "src": "assets/muzik/43-scott-buckley-jul.mp3",
+    "duration": 207
+  },
+  {
+    "id": 44,
+    "title": "Tokyo Music Walker Sunset Drive",
+    "src": "assets/muzik/44-tokyo-music-walker-sunset-drive.mp3",
+    "duration": 237
+  }
+]
