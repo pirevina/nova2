@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Nova Yönetim Paneli — Atölye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF9F6;
+      --surface: #FFFFFF;
+      --paper-2: #F2EFE7;
+      --ink: #14221F;
+      --ink-2: #3A4945;
+      --muted: #66736F;
+      --teal: #1D3E3A;
+      --terracotta: #C66A43;
+      --brass: #B68E45;
+      --line: rgba(20, 34, 31, 0.12);
+      --line-strong: rgba(20, 34, 31, 0.24);
+      --ok: #157347;
+      --ok-bg: #EAF6EF;
+      --warn: #9A5B13;
+      --warn-bg: #FEF7EC;
+      --err: #A61B1B;
+      --err-bg: #FDF2F2;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --sidebar: 260px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 14.5px;
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ================= LOGIN GATE (ATÖLYE EDITORIAL) ================= */
+    .login-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(29, 62, 58, 0.08), transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(198, 106, 67, 0.10), transparent 48%),
+        var(--paper);
+    }
+    .login-gate[hidden] { display: none; }
+
+    .login-card {
+      width: min(820px, 100%);
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 28px 64px -28px rgba(20, 34, 31, 0.28);
+    }
+
+    .login-aside {
+      background:
+        radial-gradient(circle at 90% 10%, rgba(198, 106, 67, 0.24), transparent 52%),
+        linear-gradient(160deg, #1D3E3A 0%, #14221F 100%);
+      color: #F4EFDA;
+      padding: 40px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      position: relative;
+    }
+    .login-aside::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(244, 239, 218, 0.12);
+      border-radius: 7px;
+      pointer-events: none;
+    }
+    .login-aside-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .login-aside-kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
+      display: block;
+      margin-bottom: 10px;
+    }
+    .login-aside h2 {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      line-height: 1.2;
+      font-weight: 600;
+      margin: 0 0 12px;
+      color: #F4EFDA;
+    }
+    .login-aside p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: rgba(244, 239, 218, 0.78);
+      line-height: 1.6;
+    }
+    .login-aside-foot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: rgba(244, 239, 218, 0.68);
+      padding-top: 16px;
+      border-top: 1px solid rgba(244, 239, 218, 0.14);
+    }
+
+    .login-form-pane {
+      padding: 42px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--surface);
+    }
+    .login-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .login-form-pane h1 {
+      font-family: var(--serif);
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .login-form-pane p.sub {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pass-wrap input {
+      padding-right: 44px;
+    }
+    .pass-toggle {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s, background 0.15s;
+    }
+    .pass-toggle:hover {
+      color: var(--ink);
+      background: var(--paper-2);
+    }
+    .pass-toggle svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .login-back {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .login-back a {
+      color: var(--teal);
+      font-weight: 600;
+    }
+    .login-back a:hover { color: var(--terracotta); }
+    .login-back a.login-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 400;
+      opacity: 0.82;
+      transition: opacity 0.15s ease;
+    }
+    .login-back a.login-credit img {
+      height: 15px;
+      width: auto;
+      display: block;
+      filter: brightness(0.32) saturate(1.4);
+    }
+    .login-back a.login-credit:hover {
+      opacity: 1;
+      color: var(--ink);
+    }
+
+    @media (max-width: 760px) {
+      .login-card { grid-template-columns: 1fr; }
+      .login-aside { padding: 26px 24px; gap: 16px; }
+      .login-aside h2 { font-size: 1.4rem; }
+      .login-aside::after { inset: 10px; }
+      .login-form-pane { padding: 28px 24px; }
+    }
+
+    /* ================= SHELL ================= */
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar) 1fr;
+      min-height: 100vh;
+    }
+    .app-shell[hidden] { display: none; }
+
+    .sidebar {
+      background: var(--ink);
+      color: #F4EFDA;
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(244, 239, 218, 0.14);
+    }
+    .brand img { height: 34px; width: auto; }
+    .brand-title { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
+    .brand-sub { font-family: var(--mono); font-size: 10.5px; color: var(--brass); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: rgba(244, 239, 218, 0.8);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover { background: rgba(244, 239, 218, 0.08); color: #fff; }
+    .nav-btn.active {
+      background: rgba(198, 106, 67, 0.22);
+      border-color: rgba(198, 106, 67, 0.55);
+      color: #fff;
+      font-weight: 600;
+    }
+    .nav-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: rgba(244, 239, 218, 0.14);
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(244, 239, 218, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .side-link {
+      font-size: 0.84rem;
+      color: rgba(244, 239, 218, 0.8);
+      padding: 7px 10px;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(244, 239, 218, 0.1);
+      text-align: left;
+    }
+    .side-link:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+    /* ================= MAIN WORKSPACE ================= */
+    .workspace { display: flex; flex-direction: column; min-width: 0; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .mob-menu-btn {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+    .top-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; margin: 0; }
+    .top-meta { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .dirty-pill {
+      display: none;
+      font-family: var(--mono);
+      font-size: 11px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid rgba(154, 91, 19, 0.3);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    .dirty-pill.show { display: inline-flex; align-items: center; gap: 6px; }
+
+    .content { padding: 24px; max-width: 1060px; width: 100%; }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* ================= COMPONENTS ================= */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .card-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; margin: 0; }
+    .card-sub { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 0.8rem; font-weight: 600; color: var(--ink-2); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+    .field textarea { min-height: 82px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid rgba(198, 106, 67, 0.25);
+      border-color: var(--terracotta);
+    }
+    .hint { font-size: 0.78rem; color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--terracotta); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #b15b36; }
+    .btn-teal { background: var(--teal); color: #F4EFDA; }
+    .btn-teal:hover:not(:disabled) { background: #152f2c; }
+    .btn-line { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+    .btn-line:hover:not(:disabled) { background: var(--paper-2); }
+    .btn-danger { background: var(--err-bg); border-color: rgba(166, 27, 27, 0.3); color: var(--err); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
+    .alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+    .alert.show { display: block; }
+    .alert.ok { background: var(--ok-bg); color: var(--ok); border-color: rgba(21, 115, 71, 0.25); }
+    .alert.err { background: var(--err-bg); color: var(--err); border-color: rgba(166, 27, 27, 0.25); }
+    .alert.warn { background: var(--warn-bg); color: var(--warn); border-color: rgba(154, 91, 19, 0.25); }
+
+    .rep-item {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 7px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .rep-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .rep-head strong { font-family: var(--mono); font-size: 0.78rem; color: var(--teal); letter-spacing: 0.04em; }
+
+    /* ================= GALLERY UPLOADER ================= */
+    .drop-zone {
+      border: 2px dashed var(--brass);
+      background: rgba(182, 142, 69, 0.06);
+      border-radius: 8px;
+      padding: 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-bottom: 16px;
+    }
+    .drop-zone:hover { background: rgba(182, 142, 69, 0.12); }
+    .gal-admin-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .gal-thumb {
+      width: 140px;
+      height: 105px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+    }
+
+    /* ================= CLOUDFLARE BUILD PROGRESS ================= */
+    .cf-progress {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 6px;
+      background: #14221F;
+      color: #F4EFDA;
+    }
+    .cf-progress.show { display: block; }
+    .cf-bar-wrap {
+      height: 8px;
+      background: rgba(244, 239, 218, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .cf-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--terracotta);
+      transition: width 0.5s linear;
+    }
+
+    /* ================= MODAL & TOAST ================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 34, 31, 0.55);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(500px, 100%);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 22px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--ink);
+      color: #F4EFDA;
+      padding: 11px 16px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+      z-index: 80;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        left: -280px;
+        width: 260px;
+        transition: left 0.2s ease;
+      }
+      .sidebar.open { left: 0; }
+      .mob-menu-btn { display: inline-flex; }
+      .grid-2, .grid-3, .gal-admin-row { grid-template-columns: 1fr; }
+      .gal-thumb { width: 100%; height: 180px; }
+      .content { padding: 16px; }
+      .topbar { padding: 12px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== LOGIN GATE ==================== -->
+<section class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-aside">
+      <div>
+        <img class="login-aside-logo" src="assets/nova-logo-dark.png" alt="Nova Etüt Salonu" onerror="this.style.display='none'" />
+      </div>
+      <div>
+        <span class="login-aside-kicker">Nova Etüt Salonu</span>
+        <h2>Atölye İçerik &amp; Yayın Merkezi</h2>
+        <p>Salon fotoğrafları, rehber yazıları, sınav takvimi ve duyuruları tek tıkla güncelleyip canlıya alın.</p>
+      </div>
+      <div class="login-aside-foot">
+        <span>batmannovaetut.com</span>
+      </div>
+    </div>
+
+    <div class="login-form-pane">
+      <span class="login-kicker">Yönetici Girişi</span>
+      <h1>Hoş geldiniz</h1>
+      <p class="sub">Devam etmek için kullanıcı adınızı ve şifrenizi girin.</p>
+
+      <div class="alert" id="loginAlert"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUsername">Kullanıcı Adı</label>
+          <input type="text" id="loginUsername" placeholder="Kullanıcı adınız" autocomplete="username" required autofocus />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Şifre</label>
+          <div class="pass-wrap">
+            <input type="password" id="loginPassword" placeholder="Şifrenizi girin" autocomplete="current-password" required />
+            <button type="button" class="pass-toggle" id="togglePassBtn" aria-label="Şifreyi göster" aria-pressed="false" title="Şifreyi göster / gizle">
+              <svg id="eyeIconOpen" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="eyeIconOff" viewBox="0 0 24 24" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%;padding:11px 16px;">Panele Gir →</button>
+        </div>
+      </form>
+
+      <div class="login-back">
+        <a href="index.html">← Ana Sayfaya Dön</a>
+        <a class="login-credit" href="https://kirkyama.uk" target="_blank" rel="noopener noreferrer" aria-label="kırkyama. özenle sunar.">
+          <img src="assets/kirkyama-badge.png" alt="kırkyama." />
+          <span>özenle sunar.</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== APP SHELL ==================== -->
+<div class="app-shell" id="appShell" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="assets/nova-logo-dark.png" alt="Nova" onerror="this.style.display='none'" />
+      <div>
+        <div class="brand-title">Nova Panel</div>
+      </div>
+    </div>
+
+    <nav class="nav-list" aria-label="Panel Sekmeleri">
+      <button type="button" class="nav-btn active" data-tab="genel"><span>Genel &amp; Bannerlar</span></button>
+      <button type="button" class="nav-btn" data-tab="sinavlar"><span>Sınav Takvimi</span><span class="nav-badge" id="badgeExams">5</span></button>
+      <button type="button" class="nav-btn" data-tab="galeri"><span>Galeri &amp; Fotoğraf</span><span class="nav-badge" id="badgeGallery">8</span></button>
+      <button type="button" class="nav-btn" data-tab="rehber"><span>Rehber (Blog)</span><span class="nav-badge" id="badgeGuides">4</span></button>
+      <button type="button" class="nav-btn" data-tab="paketler"><span>Üyelikler &amp; SSS</span></button>
+      <button type="button" class="nav-btn" data-tab="iletisim"><span>İletişim &amp; Saatler</span></button>
+      <button type="button" class="nav-btn" data-tab="yayinla"><span>Yayınla &amp; Yedek</span></button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <a class="side-link" href="index.html" target="_blank" rel="noopener">↗ Siteyi Görüntüle</a>
+      <button type="button" class="side-link" id="openSettingsBtn">⚙ Şifre &amp; Bağlantı Ayarları</button>
+      <button type="button" class="side-link" id="logoutBtn">← Güvenli Çıkış</button>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="mob-menu-btn" id="mobMenuBtn" aria-label="Menü">☰</button>
+        <div>
+          <h2 class="top-title" id="topTabTitle">Genel &amp; Bannerlar</h2>
+          <div class="top-meta" id="syncMeta">Hazır</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="dirty-pill" id="dirtyPill">● Yayınlanmamış değişiklik var</span>
+        <button type="button" class="btn btn-primary btn-sm" id="quickPublishBtn">Tek Tıkla Canlıya Al →</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- TAB 1: GENEL & BANNERLAR -->
+      <section class="tab-pane active" id="tab-genel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Ana Sayfa Giriş (Hero)</h3>
+              <p class="card-sub">Ziyaretçinin ilk gördüğü başlık ve açıklama metni.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label>Ana Başlık</label>
+            <input type="text" id="heroTitle" />
+          </div>
+          <div class="field">
+            <label>Giriş Açıklaması</label>
+            <textarea id="heroLead"></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Editoryal Banner Slaytları</h3>
+              <p class="card-sub">Ana sayfadaki 3’lü kaydırmalı banner görselleri ve metinleri.</p>
+            </div>
+          </div>
+          <div id="slidesEditor"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Hikâye &amp; Öne Çıkan Yorum</h3>
+              <p class="card-sub">“Bir çalışma salonundan fazlası” bölümü ve alıntı kartı.</p>
+            </div>
+          </div>
+          <div class="field"><label>Hikâye Paragrafı</label><textarea id="storyLead"></textarea></div>
+          <div class="field"><label>Öne Çıkan Öğrenci Yorumu</label><textarea id="storyQuote"></textarea></div>
+          <div class="grid-2">
+            <div class="field"><label>Yorum Sahibi &amp; Puan</label><input type="text" id="storyQuoteAuthor" /></div>
+            <div class="field"><label>Kimler İçin? (Her satır 1 madde)</label><textarea id="storyAudience"></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SINAV TAKVİMİ -->
+      <section class="tab-pane" id="tab-sinavlar">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">ÖSYM &amp; MEB Sınav Geri Sayımı</h3>
+              <p class="card-sub">2027/2028 sınavları için ana sayfadaki canlı geri sayım şeridini yönetin.</p>
+            </div>
+            <button type="button" class="btn btn-teal btn-sm" id="addExamBtn">+ Yeni Sınav Ekle</button>
+          </div>
+          <div class="field">
+            <label>Şerit Üst Başlığı</label>
+            <input type="text" id="examsEyebrow" placeholder="2027 Sınav Takvimi" />
+          </div>
+          <div id="examsEditor"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: GALERİ & FOTOĞRAF YÜKLEME -->
+      <section class="tab-pane" id="tab-galeri">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Salon Fotoğraf Galerisi (Otomatik Sıkıştırmalı)</h3>
+              <p class="card-sub">Telefondan veya bilgisayardan seçtiğiniz fotoğraflar otomatik küçültülür (max 1600px) ve yayınla birlikte siteye eklenir.</p>
+            </div>
+          </div>
+
+          <label class="drop-zone" for="galleryUploadInput" style="display:block;">
+            <strong style="display:block;font-size:1rem;color:var(--ink);">+ Yeni Salon Fotoğrafı Ekle</strong>
+            <span class="hint">Dokunup telefon galerisinden veya bilgisayardan seçin (JPG / PNG / WebP — otomatik optimize edilir)</span>
+            <input type="file" id="galleryUploadInput" accept="image/*" multiple hidden />
+          </label>
+
+          <div id="galleryEditor"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: REHBER (BLOG) EDİTÖRÜ -->
+      <section class="tab-pane" id="tab-rehber">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Çalışma &amp; Sınav Rehberi (Blog)</h3>
+              <p class="card-sub">HTML bilmeden yeni yazı oluşturun; yayınladığınızda hem rehber listesine eklenir hem Google SEO uyumlu sayfası otomatik üretilir.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="newGuideBtn">+ Yeni Yazı Yaz</button>
+          </div>
+          <div id="guidesList"></div>
+        </div>
+
+        <div class="card" id="guideEditorCard" hidden>
+          <div class="card-head">
+            <div>
+              <h3 class="card-title" id="guideEditorHeading">Yazı Düzenle</h3>
+              <p class="card-sub">Değişiklikleri kaydedip ardından “Tek Tıkla Canlıya Al”a basın.</p>
+            </div>
+            <button type="button" class="btn btn-line btn-sm" id="closeGuideEditorBtn">Listeye Dön</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="field"><label>Yazı Başlığı</label><input type="text" id="gTitle" /></div>
+            <div class="field"><label>URL Adı (Slug — otomatik oluşur)</label><input type="text" id="gSlug" /></div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label>Kategori</label>
+              <select id="gCatKey">
+                <option value="ogrenme">Öğrenme Bilimi</option>
+                <option value="hedef">Hedef &amp; Planlama</option>
+                <option value="psikoloji">Sınav Psikolojisi</option>
+                <option value="veli">Veli Rehberi</option>
+              </select>
+            </div>
+            <div class="field"><label>Okuma Süresi</label><input type="text" id="gReadTime" placeholder="4 dk okuma" /></div>
+            <div class="field"><label>Etiketler (Virgülle ayırın)</label><input type="text" id="gTags" placeholder="YKS, Odaklanma, Plan" /></div>
+          </div>
+
+          <div class="field"><label>Kısa Özet (Rehber Kartında Görünür)</label><textarea id="gSummary"></textarea></div>
+          <div class="field"><label>Giriş Paragrafı (Lead)</label><textarea id="gLead"></textarea></div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;">
+            <strong style="font-size:0.9rem;">Alt Başlıklar &amp; Bölümler</strong>
+            <button type="button" class="btn btn-teal btn-sm" id="addGuideSectionBtn">+ Bölüm Ekle</button>
+          </div>
+          <div id="gSectionsHost"></div>
+
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="field"><label>Önemli Not Kutusu Başlığı (Opsiyonel)</label><input type="text" id="gCalloutTitle" placeholder="Nova Etüt’te Pratik Uygulama" /></div>
+            <div class="field"><label>Önemli Not Kutusu Metni</label><textarea id="gCalloutText"></textarea></div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0 8px;">
+            <strong style="font-size:0.9rem;">Kaynakça Linkleri (Opsiyonel)</strong>
+            <button type="button" class="btn btn-line btn-sm" id="addGuideRefBtn">+ Kaynak Ekle</button>
+          </div>
+          <div id="gRefsHost"></div>
+
+          <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);">
+            <button type="button" class="btn btn-primary" id="saveGuideBtn">Yazıyı Kaydet &amp; Yayına Hazırla ✓</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ÜYELİKLER & SSS -->
+      <section class="tab-pane" id="tab-paketler">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Üyelik Paketleri</h3>
+              <p class="card-sub">Ana sayfadaki paket başlıkları, açıklamaları ve WhatsApp buton metinleri.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Bölüm Başlığı</label><input type="text" id="pkgTitle" /></div>
+            <div class="field"><label>Bölüm Alt Açıklaması</label><input type="text" id="pkgLead" /></div>
+          </div>
+          <div id="packagesEditor"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Sıkça Sorulan Sorular (SSS)</h3>
+              <p class="card-sub">İnteraktif SSS alanındaki soruları ekleyin, düzenleyin veya silin.</p>
+            </div>
+            <button type="button" class="btn btn-teal btn-sm" id="addFaqBtn">+ Soru Ekle</button>
+          </div>
+          <div id="faqsEditor"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: İLETİŞİM & SAATLER -->
+      <section class="tab-pane" id="tab-iletisim">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">İletişim, Konum &amp; Çalışma Saatleri</h3>
+              <p class="card-sub">Tüm sayfalardaki telefon, WhatsApp, adres ve çalışma saatlerini tek yerden güncelleyin.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Görünen Telefon</label><input type="text" id="cPhoneDisplay" /></div>
+            <div class="field"><label>WhatsApp Numarası (905...)</label><input type="text" id="cWhatsapp" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Saat Başlığı</label><input type="text" id="cHoursTitle" /></div>
+            <div class="field"><label>Instagram Kullanıcı Adı</label><input type="text" id="cIgHandle" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Adres Satırları (Her satır yeni satır)</label><textarea id="cAddressLines"></textarea></div>
+            <div class="field"><label>Kopyalanacak Tek Satır Adres</label><textarea id="cAddressCopy"></textarea></div>
+          </div>
+          <div class="field"><label>Toplu Taşıma Açıklaması</label><textarea id="cTransit"></textarea></div>
+          <div class="grid-2">
+            <div class="field"><label>Google Haritalar Linki</label><input type="url" id="cMapsUrl" /></div>
+            <div class="field"><label>Instagram Linki</label><input type="url" id="cIgUrl" /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: YAYINLA & YEDEK -->
+      <section class="tab-pane" id="tab-yayinla">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Değişiklikleri Canlıya Yayınla</h3>
+              <p class="card-sub">Yaptığınız tüm metin değişiklikleri, yeni fotoğraflar ve rehber yazıları tek seferde sitenize aktarılır.</p>
+            </div>
+          </div>
+
+          <div class="alert" id="publishAlert"></div>
+
+          <div class="rep-item" id="pendingSummaryBox">
+            <strong>YAYIN KUYRUĞU ÖZETİ</strong>
+            <p id="pendingSummaryText" style="margin:6px 0 0;font-size:0.88rem;color:var(--ink-2);">Site içerikleri güncellenecek.</p>
+          </div>
+
+          <div class="field">
+            <label>Yayın Notu (Opsiyonel)</label>
+            <input type="text" id="commitNote" placeholder="Örn: Yeni salon fotoğrafları ve rehber yazısı eklendi" />
+          </div>
+
+          <button type="button" class="btn btn-primary" id="publishMainBtn" style="width:100%;padding:12px;">Tek Tıkla Canlıya Al →</button>
+
+          <div class="cf-progress" id="cfProgress">
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+              <strong id="cfStatusText">Siteniz güncelleniyor...</strong>
+              <span id="cfTimerText" style="font-family:var(--mono);">45 sn</span>
+            </div>
+            <div class="cf-bar-wrap"><div class="cf-bar" id="cfBar"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Önceki Sürümler &amp; Tek Tıkla Geri Alma</h3>
+              <p class="card-sub">Yanlışlıkla bir bölümü silerseniz önceki yayın geçmişinden eski sürüme dönebilirsiniz.</p>
+            </div>
+            <button type="button" class="btn btn-line btn-sm" id="loadHistoryBtn">Geçmişi Yenile</button>
+          </div>
+          <div id="historyList"><p class="hint">Son yayın geçmişiniz burada listelenir.</p></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Yedek İndir / Yükle</h3>
+              <p class="card-sub">İsterseniz tüm site verinizi bilgisayarınıza veya telefonunuza yedek olarak indirebilirsiniz.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-line" id="exportJsonBtn">Yedek Dosyası İndir</button>
+            <label class="btn btn-line" for="importJsonInput" style="margin:0;">Yedek Dosyası Yükle<input type="file" id="importJsonInput" accept="application/json" hidden /></label>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ==================== SETTINGS MODAL ==================== -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal-card">
+    <div class="card-head">
+      <h3 class="card-title">Şifre &amp; Bağlantı Ayarları</h3>
+      <button type="button" class="btn btn-line btn-sm" id="closeSettingsBtn">Kapat</button>
+    </div>
+    <div class="alert" id="settingsAlert"></div>
+    <div class="field">
+      <label>Yayın Servisi Adresi</label>
+      <input type="url" id="setBridgeUrl" />
+    </div>
+    <button type="button" class="btn btn-teal btn-sm" id="saveBridgeBtn" style="margin-bottom:18px;">Adresi Kaydet</button>
+
+    <form id="changePassForm" style="border-top:1px solid var(--line);padding-top:14px;">
+      <strong style="display:block;margin-bottom:10px;font-size:0.9rem;">Yönetici Şifresini Değiştir</strong>
+      <div class="field"><label>Mevcut Şifre</label><input type="password" id="curPass" required /></div>
+      <div class="field"><label>Yeni Şifre (en az 8 karakter)</label><input type="password" id="newPass" required /></div>
+      <div class="field"><label>Yeni Şifre (Tekrar)</label><input type="password" id="newPass2" required /></div>
+      <button type="submit" class="btn btn-primary btn-sm" id="changePassBtn">Şifreyi Güncelle</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  // Google Apps Script Web Uygulaması URL'si (güvenli: şifre ve token sunucudadır):
+  var DEFAULT_BRIDGE_URL = 'https://script.google.com/macros/s/AKfycbx_Yq6g2BjzYCUJGgBnw3T1lwXGi4wUC_B6evNVYgxeLJ1ctJhaUc35jZJT53nXcPbtwg/exec';
+  var ADMIN_USERNAME = 'enes';
+  var LS_BRIDGE = 'nova_admin_bridge_url_v2';
+  var SS_PASS = 'nova_admin_pass_v2';
+  var CAT_LABELS = {
+    ogrenme: 'Öğrenme Bilimi',
+    hedef: 'Hedef & Planlama',
+    psikoloji: 'Sınav Psikolojisi',
+    veli: 'Veli Rehberi'
+  };
+
+  var siteData = null;
+  var sessionPassword = sessionStorage.getItem(SS_PASS) || '';
+  var isDemoMode = false;
+  var isDirty = false;
+  var pendingFiles = {}; // path -> { path, content, encoding, previewUrl, sizeKb }
+  var pendingDeletes = [];
+  var editingGuideIndex = -1;
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function slugify(str) {
+    var tr = { 'ç':'c','ğ':'g','ı':'i','İ':'i','ö':'o','ş':'s','ü':'u','Ç':'c','Ğ':'g','Ö':'o','Ş':'s','Ü':'u' };
+    return String(str || '')
+      .replace(/[çğıİöşüÇĞÖŞÜ]/g, function (m) { return tr[m] || m; })
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || ('rehber-' + Date.now());
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._tid);
+    t._tid = setTimeout(function () { t.classList.remove('show'); }, 3400);
+  }
+
+  function setAlert(id, type, msg) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.className = 'alert' + (msg ? (' show ' + type) : '');
+    el.textContent = msg || '';
+  }
+
+  function setDirty(val) {
+    isDirty = Boolean(val);
+    document.getElementById('dirtyPill').classList.toggle('show', isDirty);
+    updatePendingSummary();
+  }
+
+  function getBridgeUrl() {
+    var saved = (localStorage.getItem(LS_BRIDGE) || '').trim();
+    if (saved) return saved;
+    return (DEFAULT_BRIDGE_URL || '').trim();
+  }
+
+  async function callBridge(payload) {
+    var url = getBridgeUrl();
+    if (!url) throw new Error('Yayın servisi adresi tanımlanmamış.');
+    var res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    var data = await res.json();
+    if (!data || !data.ok) {
+      throw new Error((data && data.error) || 'Sunucu yanıtı alınamadı.');
+    }
+    return data;
+  }
+
+  /* ==================== IMAGE COMPRESSION (<canvas>) ==================== */
+  function compressImageFile(file, maxDim, quality) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error('Görsel okunamadı.')); };
+      reader.onload = function () {
+        var img = new Image();
+        img.onerror = function () { reject(new Error('Geçersiz görsel dosyası.')); };
+        img.onload = function () {
+          var w = img.width;
+          var h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+            else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+          }
+          var canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          var dataUrl = canvas.toDataURL('image/jpeg', quality || 0.82);
+          var base64 = dataUrl.split(',')[1];
+          var kb = Math.round((base64.length * 3) / 4 / 1024);
+          resolve({ dataUrl: dataUrl, base64: base64, width: w, height: h, kb: kb });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ==================== AUTH & BOOTSTRAP ==================== */
+  (function () {
+    var toggleBtn = document.getElementById('togglePassBtn');
+    var passInp = document.getElementById('loginPassword');
+    var eyeOpen = document.getElementById('eyeIconOpen');
+    var eyeOff = document.getElementById('eyeIconOff');
+    if (toggleBtn && passInp) {
+      toggleBtn.addEventListener('click', function () {
+        var showing = passInp.type === 'text';
+        passInp.type = showing ? 'password' : 'text';
+        toggleBtn.setAttribute('aria-pressed', String(!showing));
+        toggleBtn.setAttribute('aria-label', showing ? 'Şifreyi göster' : 'Şifreyi gizle');
+        if (eyeOpen && eyeOff) {
+          eyeOpen.style.display = showing ? 'block' : 'none';
+          eyeOff.style.display = showing ? 'none' : 'block';
+        }
+      });
+    }
+  })();
+
+  document.getElementById('loginForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    setAlert('loginAlert', '', '');
+    var url = getBridgeUrl();
+    var user = (document.getElementById('loginUsername').value || '').trim().toLowerCase();
+    var pass = document.getElementById('loginPassword').value;
+    if (!url) {
+      setAlert('loginAlert', 'err', 'Yayın bağlantısı tanımlanmamış.');
+      return;
+    }
+    if (user !== ADMIN_USERNAME) {
+      setAlert('loginAlert', 'err', 'Kullanıcı adı veya şifre hatalı.');
+      return;
+    }
+
+    var btn = document.getElementById('loginBtn');
+    btn.disabled = true; btn.textContent = 'Doğrulanıyor...';
+    try {
+      await callBridge({ action: 'verify', password: pass });
+      sessionPassword = pass;
+      sessionStorage.setItem(SS_PASS, pass);
+      isDemoMode = false;
+      await enterApp(true);
+    } catch (err) {
+      setAlert('loginAlert', 'err', err.message);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Panele Gir →';
+    }
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', function () {
+    sessionStorage.removeItem(SS_PASS);
+    sessionPassword = '';
+    location.reload();
+  });
+
+  async function enterApp(fromCloud) {
+    document.getElementById('loginGate').hidden = true;
+    document.getElementById('appShell').hidden = false;
+
+    try {
+      if (fromCloud && getBridgeUrl() && sessionPassword) {
+        var res = await callBridge({ action: 'get_data', password: sessionPassword });
+        siteData = res.siteData;
+        document.getElementById('syncMeta').textContent = 'Güncel içerikler yüklendi';
+        loadHistory();
+      } else {
+        var localRes = await fetch('./site-data.json?t=' + Date.now(), { cache: 'no-store' });
+        siteData = await localRes.json();
+        document.getElementById('syncMeta').textContent = isDemoMode ? 'Yerel Önizleme Modu' : 'Veri yüklendi';
+      }
+    } catch (err) {
+      var fallbackRes = await fetch('./site-data.json?t=' + Date.now(), { cache: 'no-store' });
+      siteData = await fallbackRes.json();
+      document.getElementById('syncMeta').textContent = 'İçerikler yüklendi';
+      showToast('Uyarı: ' + err.message);
+    }
+
+    hydrateAllForms();
+  }
+
+  /* ==================== TAB NAVIGATION ==================== */
+  var tabTitles = {
+    genel: 'Genel & Bannerlar',
+    sinavlar: 'Sınav Takvimi',
+    galeri: 'Galeri & Fotoğraf',
+    rehber: 'Rehber (Blog)',
+    paketler: 'Üyelikler & SSS',
+    iletisim: 'İletişim & Saatler',
+    yayinla: 'Yayınla & Yedek'
+  };
+
+  function switchTab(id) {
+    document.querySelectorAll('.nav-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-tab') === id);
+    });
+    document.querySelectorAll('.tab-pane').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'tab-' + id);
+    });
+    document.getElementById('topTabTitle').textContent = tabTitles[id] || 'Panel';
+    document.getElementById('sidebar').classList.remove('open');
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { switchTab(btn.getAttribute('data-tab')); });
+  });
+
+  document.getElementById('mobMenuBtn').addEventListener('click', function () {
+    document.getElementById('sidebar').classList.toggle('open');
+  });
+
+  /* ==================== HYDRATE ALL FORMS ==================== */
+  function hydrateAllForms() {
+    if (!siteData) return;
+    siteData.hero = siteData.hero || { title: '', lead: '', slides: [] };
+    siteData.exams = siteData.exams || { eyebrow: '2027 Sınav Takvimi', items: [] };
+    siteData.story = siteData.story || { audience: [] };
+    siteData.packages = siteData.packages || { title: '', lead: '', groups: [] };
+    siteData.contact = siteData.contact || {};
+    siteData.faqs = siteData.faqs || [];
+    siteData.gallery = siteData.gallery || [];
+    siteData.guides = siteData.guides || [];
+
+    // Genel
+    bindInput('heroTitle', siteData.hero, 'title');
+    bindInput('heroLead', siteData.hero, 'lead');
+    bindInput('storyLead', siteData.story, 'lead');
+    bindInput('storyQuote', siteData.story, 'quoteText');
+    bindInput('storyQuoteAuthor', siteData.story, 'quoteAuthor');
+    var audEl = document.getElementById('storyAudience');
+    audEl.value = (siteData.story.audience || []).join('\n');
+    audEl.oninput = function () {
+      siteData.story.audience = audEl.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+      setDirty(true);
+    };
+
+    renderSlidesEditor();
+    bindInput('examsEyebrow', siteData.exams, 'eyebrow');
+    renderExamsEditor();
+    renderGalleryEditor();
+    renderGuidesList();
+    bindInput('pkgTitle', siteData.packages, 'title');
+    bindInput('pkgLead', siteData.packages, 'lead');
+    renderPackagesEditor();
+    renderFaqsEditor();
+
+    // İletişim
+    bindInput('cPhoneDisplay', siteData.contact, 'phoneDisplay');
+    bindInput('cWhatsapp', siteData.contact, 'whatsapp');
+    bindInput('cHoursTitle', siteData.contact, 'hoursTitle');
+    bindInput('cIgHandle', siteData.contact, 'instagramHandle');
+    bindInput('cAddressCopy', siteData.contact, 'addressCopyText');
+    bindInput('cTransit', siteData.contact, 'transitText');
+    bindInput('cMapsUrl', siteData.contact, 'googleMapsUrl');
+    bindInput('cIgUrl', siteData.contact, 'instagramUrl');
+    var addrEl = document.getElementById('cAddressLines');
+    addrEl.value = (siteData.contact.addressLines || []).join('\n');
+    addrEl.oninput = function () {
+      siteData.contact.addressLines = addrEl.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+      setDirty(true);
+    };
+
+    updateBadges();
+    updatePendingSummary();
+  }
+
+  function bindInput(elId, obj, key) {
+    var el = document.getElementById(elId);
+    if (!el) return;
+    el.value = obj[key] || '';
+    el.oninput = function () { obj[key] = el.value; setDirty(true); };
+  }
+
+  function updateBadges() {
+    document.getElementById('badgeExams').textContent = (siteData.exams.items || []).length;
+    document.getElementById('badgeGallery').textContent = (siteData.gallery || []).length;
+    document.getElementById('badgeGuides').textContent = (siteData.guides || []).length;
+  }
+
+  function updatePendingSummary() {
+    var fKeys = Object.keys(pendingFiles);
+    var parts = ['Site içerikleri'];
+    if (fKeys.length) parts.push(fKeys.length + ' yeni/güncel dosya');
+    if (pendingDeletes.length) parts.push(pendingDeletes.length + ' silinecek dosya');
+    document.getElementById('pendingSummaryText').textContent = 'Yayınlanacaklar: ' + parts.join(' · ');
+  }
+
+  /* ==================== TAB 1: SLIDES ==================== */
+  function renderSlidesEditor() {
+    var host = document.getElementById('slidesEditor');
+    host.innerHTML = '';
+    (siteData.hero.slides || []).forEach(function (sl, idx) {
+      var box = document.createElement('div');
+      box.className = 'rep-item';
+      var previewSrc = (pendingFiles[sl.image] && pendingFiles[sl.image].previewUrl) || sl.image;
+      box.innerHTML =
+        '<div class="rep-head"><strong>BANNER SLAYT 0' + (idx + 1) + '</strong></div>' +
+        '<div class="gal-admin-row">' +
+          '<div>' +
+            '<img class="gal-thumb" src="' + escapeHtml(previewSrc) + '" alt="" />' +
+            '<label class="btn btn-line btn-sm" style="margin-top:8px;width:100%;">Görsel Değiştir<input type="file" accept="image/*" hidden data-sl-img="' + idx + '" /></label>' +
+          '</div>' +
+          '<div>' +
+            '<div class="grid-2">' +
+              '<div class="field"><label>Üst Etiket</label><input type="text" data-sl="tag" value="' + escapeHtml(sl.tag) + '" /></div>' +
+              '<div class="field"><label>Alt Etiket</label><input type="text" data-sl="sub" value="' + escapeHtml(sl.sub) + '" /></div>' +
+            '</div>' +
+            '<div class="field"><label>Banner Başlığı</label><input type="text" data-sl="title" value="' + escapeHtml(sl.title) + '" /></div>' +
+            '<div class="field"><label>Açıklama</label><textarea data-sl="text">' + escapeHtml(sl.text) + '</textarea></div>' +
+            '<div class="grid-2">' +
+              '<div class="field"><label>Buton Yazısı</label><input type="text" data-sl="ctaText" value="' + escapeHtml(sl.ctaText) + '" /></div>' +
+              '<div class="field"><label>Buton Hedefi</label><input type="text" data-sl="ctaHref" value="' + escapeHtml(sl.ctaHref) + '" /></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      box.querySelectorAll('[data-sl]').forEach(function (inp) {
+        inp.addEventListener('input', function () {
+          sl[inp.getAttribute('data-sl')] = inp.value;
+          setDirty(true);
+        });
+      });
+
+      box.querySelector('[data-sl-img]').addEventListener('change', async function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          var res = await compressImageFile(file, 1600, 0.84);
+          var path = 'assets/uploads/banner-' + (idx + 1) + '-' + Date.now() + '.jpg';
+          pendingFiles[path] = { path: path, content: res.base64, encoding: 'base64', previewUrl: res.dataUrl, sizeKb: res.kb };
+          sl.image = path;
+          setDirty(true);
+          renderSlidesEditor();
+          showToast('Banner görseli sıkıştırıldı (' + res.kb + ' KB) ve kuyruğa eklendi.');
+        } catch (err) { showToast(err.message); }
+      });
+
+      host.appendChild(box);
+    });
+  }
+
+  /* ==================== TAB 2: EXAMS ==================== */
+  function renderExamsEditor() {
+    var host = document.getElementById('examsEditor');
+    host.innerHTML = '';
+    (siteData.exams.items || []).forEach(function (ex, idx) {
+      var box = document.createElement('div');
+      box.className = 'rep-item';
+      box.innerHTML =
+        '<div class="rep-head">' +
+          '<strong>SINAV #' + (idx + 1) + ' (' + escapeHtml(ex.pillLabel) + ')</strong>' +
+          '<button type="button" class="btn btn-danger btn-sm" data-ex-del="' + idx + '">Sil</button>' +
+        '</div>' +
+        '<div class="grid-3">' +
+          '<div class="field"><label>Sekme Adı</label><input type="text" data-ex="pillLabel" value="' + escapeHtml(ex.pillLabel) + '" /></div>' +
+          '<div class="field"><label>Tarih &amp; Saat (ISO)</label><input type="text" data-ex="target" value="' + escapeHtml(ex.target) + '" placeholder="2027-06-19T10:15:00+03:00" /></div>' +
+          '<div class="field"><label>Puan Hesapla Linki</label><input type="text" data-ex="calc" value="' + escapeHtml(ex.calc) + '" /></div>' +
+        '</div>' +
+        '<div class="field"><label>Görünen Tarih Açıklaması</label><input type="text" data-ex="label" value="' + escapeHtml(ex.label) + '" /></div>';
+
+      box.querySelectorAll('[data-ex]').forEach(function (inp) {
+        inp.addEventListener('input', function () {
+          ex[inp.getAttribute('data-ex')] = inp.value;
+          setDirty(true);
+        });
+      });
+      box.querySelector('[data-ex-del]').addEventListener('click', function () {
+        if (!confirm('Bu sınavı takvimden kaldırmak istiyor musunuz?')) return;
+        siteData.exams.items.splice(idx, 1);
+        setDirty(true); updateBadges(); renderExamsEditor();
+      });
+      host.appendChild(box);
+    });
+  }
+
+  document.getElementById('addExamBtn').addEventListener('click', function () {
+    siteData.exams.items.push({
+      id: 'sinav-' + Date.now(),
+      pillLabel: 'YENİ SINAV',
+      target: '2027-06-20T10:00:00+03:00',
+      label: '20 Haziran 2027 Pazar · Sınav Oturumu',
+      calc: 'puan-hesaplama.html'
+    });
+    setDirty(true); updateBadges(); renderExamsEditor();
+  });
+
+  /* ==================== TAB 3: GALLERY UPLOADER ==================== */
+  document.getElementById('galleryUploadInput').addEventListener('change', async function (e) {
+    var files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    for (var i = 0; i < files.length; i++) {
+      var file = files[i];
+      try {
+        var origKb = Math.round(file.size / 1024);
+        var res = await compressImageFile(file, 1600, 0.82);
+        var baseName = slugify(file.name.replace(/\.[^.]+$/, ''));
+        var repoPath = 'assets/uploads/' + baseName + '-' + Date.now() + '.jpg';
+        pendingFiles[repoPath] = { path: repoPath, content: res.base64, encoding: 'base64', previewUrl: res.dataUrl, sizeKb: res.kb };
+        siteData.gallery.unshift({
+          id: 'gal-' + Date.now() + '-' + i,
+          src: repoPath,
+          alt: 'Nova Etüt Salonu yeni fotoğraf',
+          badge: 'Yeni Fotoğraf',
+          title: 'Salon Görünümü',
+          desc: 'Nova Etüt Salonu çalışma ve ortak alan görünümü.',
+          layout: 'third',
+          showInGrid: true
+        });
+        showToast('Sıkıştırıldı: ' + origKb + ' KB → ' + res.kb + ' KB');
+      } catch (err) {
+        showToast('Hata: ' + err.message);
+      }
+    }
+    e.target.value = '';
+    setDirty(true); updateBadges(); renderGalleryEditor();
+  });
+
+  function renderGalleryEditor() {
+    var host = document.getElementById('galleryEditor');
+    host.innerHTML = '';
+    (siteData.gallery || []).forEach(function (g, idx) {
+      var box = document.createElement('div');
+      box.className = 'rep-item';
+      var previewSrc = (pendingFiles[g.src] && pendingFiles[g.src].previewUrl) || g.src;
+      var pendingTag = pendingFiles[g.src] ? (' · Yeni (' + pendingFiles[g.src].sizeKb + ' KB)') : '';
+      box.innerHTML =
+        '<div class="rep-head">' +
+          '<strong>FOTOĞRAF #' + (idx + 1) + escapeHtml(pendingTag) + '</strong>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-line btn-sm" data-g-up="' + idx + '">↑</button>' +
+            '<button type="button" class="btn btn-line btn-sm" data-g-dn="' + idx + '">↓</button>' +
+            '<button type="button" class="btn btn-danger btn-sm" data-g-del="' + idx + '">Sil</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="gal-admin-row">' +
+          '<img class="gal-thumb" src="' + escapeHtml(previewSrc) + '" alt="" />' +
+          '<div>' +
+            '<div class="grid-3">' +
+              '<div class="field"><label>Başlık</label><input type="text" data-gf="title" value="' + escapeHtml(g.title) + '" /></div>' +
+              '<div class="field"><label>Etiket (Rozet)</label><input type="text" data-gf="badge" value="' + escapeHtml(g.badge) + '" /></div>' +
+              '<div class="field"><label>Kart Boyutu</label><select data-gf="layout">' +
+                '<option value="wide"' + (g.layout === 'wide' ? ' selected' : '') + '>Geniş (2/3)</option>' +
+                '<option value="side"' + (g.layout === 'side' ? ' selected' : '') + '>Yan (1/3)</option>' +
+                '<option value="third"' + (g.layout === 'third' ? ' selected' : '') + '>Standart (1/3)</option>' +
+              '</select></div>' +
+            '</div>' +
+            '<div class="field"><label>Açıklama</label><input type="text" data-gf="desc" value="' + escapeHtml(g.desc) + '" /></div>' +
+            '<label style="display:inline-flex;align-items:center;gap:8px;font-size:0.84rem;cursor:pointer;">' +
+              '<input type="checkbox" data-gf-chk="showInGrid"' + (g.showInGrid !== false ? ' checked' : '') + ' /> Olanaklar sayfası ızgarasında göster (kapatılırsa yalnızca tam ekran galeride görünür)' +
+            '</label>' +
+          '</div>' +
+        '</div>';
+
+      box.querySelectorAll('[data-gf]').forEach(function (inp) {
+        inp.addEventListener('input', function () {
+          g[inp.getAttribute('data-gf')] = inp.value;
+          setDirty(true);
+        });
+      });
+      box.querySelector('[data-gf-chk]').addEventListener('change', function (ev) {
+        g.showInGrid = ev.target.checked;
+        setDirty(true);
+      });
+      box.querySelector('[data-g-up]').addEventListener('click', function () {
+        if (idx === 0) return;
+        var tmp = siteData.gallery[idx - 1];
+        siteData.gallery[idx - 1] = siteData.gallery[idx];
+        siteData.gallery[idx] = tmp;
+        setDirty(true); renderGalleryEditor();
+      });
+      box.querySelector('[data-g-dn]').addEventListener('click', function () {
+        if (idx >= siteData.gallery.length - 1) return;
+        var tmp = siteData.gallery[idx + 1];
+        siteData.gallery[idx + 1] = siteData.gallery[idx];
+        siteData.gallery[idx] = tmp;
+        setDirty(true); renderGalleryEditor();
+      });
+      box.querySelector('[data-g-del]').addEventListener('click', function () {
+        if (!confirm('Bu fotoğrafı galeriden silmek istiyor musunuz?')) return;
+        if (pendingFiles[g.src]) delete pendingFiles[g.src];
+        else if (g.src && g.src.indexOf('assets/uploads/') === 0) pendingDeletes.push(g.src);
+        siteData.gallery.splice(idx, 1);
+        setDirty(true); updateBadges(); renderGalleryEditor();
+      });
+      host.appendChild(box);
+    });
+  }
+
+  /* ==================== TAB 4: REHBER (BLOG) & STATIC HTML GENERATOR ==================== */
+  function renderGuidesList() {
+    var host = document.getElementById('guidesList');
+    host.innerHTML = '';
+    (siteData.guides || []).forEach(function (g, idx) {
+      var row = document.createElement('div');
+      row.className = 'rep-item';
+      row.innerHTML =
+        '<div class="rep-head" style="margin-bottom:4px;">' +
+          '<strong>REHBER 0' + (idx + 1) + ' · ' + escapeHtml(g.categoryLabel || CAT_LABELS[g.categoryKey] || '') + '</strong>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            '<a class="btn btn-line btn-sm" href="' + escapeHtml(g.slug) + '.html" target="_blank" rel="noopener">↗ Sayfayı Aç</a>' +
+            '<button type="button" class="btn btn-teal btn-sm" data-ge="' + idx + '">Düzenle</button>' +
+            '<button type="button" class="btn btn-danger btn-sm" data-gd="' + idx + '">Sil</button>' +
+          '</div>' +
+        '</div>' +
+        '<div style="font-weight:700;font-size:0.98rem;">' + escapeHtml(g.title) + '</div>' +
+        '<div class="hint" style="margin-top:4px;">' + escapeHtml(g.summary) + '</div>';
+
+      row.querySelector('[data-ge]').addEventListener('click', function () { openGuideEditor(idx); });
+      row.querySelector('[data-gd]').addEventListener('click', function () {
+        if (!confirm('"' + g.title + '" yazısını rehberden silmek istiyor musunuz?')) return;
+        var htmlPath = g.slug + '.html';
+        if (pendingFiles[htmlPath]) delete pendingFiles[htmlPath];
+        else pendingDeletes.push(htmlPath);
+        siteData.guides.splice(idx, 1);
+        setDirty(true); updateBadges(); renderGuidesList();
+      });
+      host.appendChild(row);
+    });
+  }
+
+  document.getElementById('newGuideBtn').addEventListener('click', function () {
+    openGuideEditor(-1);
+  });
+
+  document.getElementById('closeGuideEditorBtn').addEventListener('click', function () {
+    document.getElementById('guideEditorCard').hidden = true;
+  });
+
+  var currentSections = [];
+  var currentRefs = [];
+
+  function openGuideEditor(idx) {
+    editingGuideIndex = idx;
+    var card = document.getElementById('guideEditorCard');
+    card.hidden = false;
+
+    var g = idx >= 0 ? siteData.guides[idx] : {
+      slug: '',
+      categoryKey: 'ogrenme',
+      categoryLabel: 'Öğrenme Bilimi',
+      readTime: '4 dk okuma',
+      title: '',
+      summary: '',
+      tags: ['YKS', 'Çalışma Stratejisi'],
+      lead: '',
+      sections: [{ heading: '1. Temel Yaklaşım', paragraphs: [''], bullets: [] }],
+      calloutTitle: 'Nova Etüt’te Pratik Uygulama',
+      calloutText: '',
+      references: []
+    };
+
+    document.getElementById('guideEditorHeading').textContent = idx >= 0 ? ('Düzenle: ' + g.title) : 'Yeni Rehber Yazısı Oluştur';
+    document.getElementById('gTitle').value = g.title || '';
+    document.getElementById('gSlug').value = g.slug || '';
+    document.getElementById('gCatKey').value = g.categoryKey || 'ogrenme';
+    document.getElementById('gReadTime').value = g.readTime || '4 dk okuma';
+    document.getElementById('gTags').value = (g.tags || []).join(', ');
+    document.getElementById('gSummary').value = g.summary || '';
+    document.getElementById('gLead').value = g.lead || '';
+    document.getElementById('gCalloutTitle').value = g.calloutTitle || '';
+    document.getElementById('gCalloutText').value = g.calloutText || '';
+
+    currentSections = JSON.parse(JSON.stringify(g.sections && g.sections.length ? g.sections : [{ heading: '', paragraphs: [''], bullets: [] }]));
+    currentRefs = JSON.parse(JSON.stringify(g.references || []));
+    renderGuideSections();
+    renderGuideRefs();
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.getElementById('gTitle').addEventListener('input', function () {
+    if (editingGuideIndex === -1) {
+      document.getElementById('gSlug').value = slugify(this.value);
+    }
+  });
+
+  function renderGuideSections() {
+    var host = document.getElementById('gSectionsHost');
+    host.innerHTML = '';
+    currentSections.forEach(function (sec, i) {
+      var box = document.createElement('div');
+      box.className = 'rep-item';
+      box.innerHTML =
+        '<div class="rep-head">' +
+          '<strong>BÖLÜM ' + (i + 1) + '</strong>' +
+          '<button type="button" class="btn btn-danger btn-sm" data-sec-del="' + i + '">Bölümü Sil</button>' +
+        '</div>' +
+        '<div class="field"><label>Alt Başlık</label><input type="text" data-sec="heading" value="' + escapeHtml(sec.heading || '') + '" /></div>' +
+        '<div class="field"><label>Paragraflar (Boş satırla ayırın)</label><textarea data-sec="paragraphs">' + escapeHtml((sec.paragraphs || []).join('\n\n')) + '</textarea></div>' +
+        '<div class="field"><label>Madde İşaretleri (Opsiyonel — Her satır 1 madde)</label><textarea data-sec="bullets">' + escapeHtml((sec.bullets || []).join('\n')) + '</textarea></div>';
+
+      box.querySelector('[data-sec="heading"]').addEventListener('input', function () { sec.heading = this.value; });
+      box.querySelector('[data-sec="paragraphs"]').addEventListener('input', function () {
+        sec.paragraphs = this.value.split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+      });
+      box.querySelector('[data-sec="bullets"]').addEventListener('input', function () {
+        sec.bullets = this.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+      });
+      box.querySelector('[data-sec-del]').addEventListener('click', function () {
+        currentSections.splice(i, 1);
+        renderGuideSections();
+      });
+      host.appendChild(box);
+    });
+  }
+
+  document.getElementById('addGuideSectionBtn').addEventListener('click', function () {
+    currentSections.push({ heading: '', paragraphs: [''], bullets: [] });
+    renderGuideSections();
+  });
+
+  function renderGuideRefs() {
+    var host = document.getElementById('gRefsHost');
+    host.innerHTML = '';
+    currentRefs.forEach(function (rf, i) {
+      var box = document.createElement('div');
+      box.className = 'rep-item';
+      box.innerHTML =
+        '<div class="grid-2">' +
+          '<div class="field"><label>Kaynak Adı / Açıklama</label><input type="text" data-rf="label" value="' + escapeHtml(rf.label || '') + '" /></div>' +
+          '<div class="field"><label>URL (https://...)</label><input type="url" data-rf="url" value="' + escapeHtml(rf.url || '') + '" /></div>' +
+        '</div>' +
+        '<button type="button" class="btn btn-danger btn-sm" data-rf-del="' + i + '">Kaynağı Sil</button>';
+      box.querySelector('[data-rf="label"]').addEventListener('input', function () { rf.label = this.value; });
+      box.querySelector('[data-rf="url"]').addEventListener('input', function () { rf.url = this.value; });
+      box.querySelector('[data-rf-del]').addEventListener('click', function () {
+        currentRefs.splice(i, 1);
+        renderGuideRefs();
+      });
+      host.appendChild(box);
+    });
+  }
+
+  document.getElementById('addGuideRefBtn').addEventListener('click', function () {
+    currentRefs.push({ label: '', url: '' });
+    renderGuideRefs();
+  });
+
+  function buildStaticGuideHtml(guide, numIndex) {
+    var numStr = (numIndex + 1) < 10 ? ('0' + (numIndex + 1)) : String(numIndex + 1);
+    var secHtml = (guide.sections || []).map(function (s) {
+      var h = s.heading ? ('<h2>' + escapeHtml(s.heading) + '</h2>\n') : '';
+      var p = (s.paragraphs || []).map(function (pr) { return '<p>' + escapeHtml(pr) + '</p>'; }).join('\n');
+      var b = (s.bullets && s.bullets.length)
+        ? ('\n<ul>\n' + s.bullets.map(function (li) { return '  <li>' + escapeHtml(li) + '</li>'; }).join('\n') + '\n</ul>')
+        : '';
+      return h + p + b;
+    }).join('\n\n');
+
+    var calloutHtml = (guide.calloutText)
+      ? ('<div class="callout"><strong>' + escapeHtml(guide.calloutTitle || 'Nova Etüt’te Pratik Uygulama') + '</strong><p>' + escapeHtml(guide.calloutText) + '</p></div>')
+      : '';
+
+    var refsHtml = (guide.references && guide.references.length)
+      ? ('<div class="refs-box"><strong>Yararlanılan Kaynaklar</strong><ul>' +
+          guide.references.map(function (r) {
+            return '<li><a href="' + escapeHtml(r.url || '#') + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(r.label || r.url) + '</a></li>';
+          }).join('') +
+        '</ul></div>')
+      : '';
+
+    return '<!DOCTYPE html>\n<html lang="tr">\n<head>\n' +
+      '  <meta charset="UTF-8" />\n' +
+      '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n' +
+      '  <title>' + escapeHtml(guide.title) + ' — Nova Etüt Salonu</title>\n' +
+      '  <meta name="description" content="' + escapeHtml(guide.summary) + '" />\n' +
+      '  <link rel="preconnect" href="https://fonts.googleapis.com" />\n' +
+      '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n' +
+      '  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />\n' +
+      '  <style>\n' +
+      '    :root{--paper:#F4F6FA;--fg:#0B1B36;--teal:#1B447E;--terracotta:#B8820E;--gold:#E8B839;--muted:#4A5D7A;--line:#D4DFEE;--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",monospace;}\n' +
+      '    *{box-sizing:border-box;} body{margin:0;background:var(--paper);color:var(--fg);font-family:var(--sans);line-height:1.72;overflow-x:clip;}\n' +
+      '    a{color:inherit;text-decoration:none;} .wrap{max-width:1140px;margin:0 auto;padding:0 24px;}\n' +
+      '    .top-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:50;background:transparent;} .top-prog-bar{height:100%;width:0%;background:var(--gold);}\n' +
+      '    header.site{position:sticky;top:0;z-index:40;background:rgba(244,246,250,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}\n' +
+      '    .nav-row{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px;}\n' +
+      '    .logo-img{height:42px;width:auto;display:block;} nav.links{display:flex;gap:22px;font-size:.92rem;font-weight:500;} nav.links a:hover{color:var(--terracotta);}\n' +
+      '    .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:4px;font-weight:600;font-size:.88rem;border:1px solid var(--fg);}\n' +
+      '    .btn-solid{background:var(--gold);border-color:var(--gold);color:#0B1B36;} .btn-line{background:transparent;color:var(--fg);}\n' +
+      '    .nav-toggle{display:none;background:transparent;border:1px solid var(--line);padding:6px 10px;border-radius:4px;font-size:1.2rem;}\n' +
+      '    #mobileMenu{display:none;padding:12px 0 18px;border-top:1px solid var(--line);flex-direction:column;gap:10px;} #mobileMenu.open{display:flex;}\n' +
+      '    main{padding:44px 0 70px;} .article-card{background:#fff;border:1px solid var(--line);border-radius:8px;max-width:840px;margin:0 auto;padding:42px 46px;}\n' +
+      '    .eyebrow{font-family:var(--mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terracotta);margin:0 0 10px;}\n' +
+      '    h1{font-family:var(--serif);font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.2;margin:0 0 18px;} h2{font-family:var(--serif);font-size:1.35rem;margin:28px 0 10px;color:var(--teal);}\n' +
+      '    .art-lead{font-size:1.08rem;color:var(--muted);border-left:3px solid var(--terracotta);padding-left:16px;margin:0 0 24px;}\n' +
+      '    .callout{background:rgba(29,62,58,.06);border-left:4px solid var(--teal);padding:16px 20px;border-radius:0 6px 6px 0;margin:26px 0;}\n' +
+      '    .callout strong{display:block;color:var(--teal);margin-bottom:6px;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;}\n' +
+      '    .refs-box{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted);}\n' +
+      '    .refs-box a{color:var(--teal);text-decoration:underline;font-weight:600;}\n' +
+      '    .art-pager{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}\n' +
+      '    footer{background:var(--fg);color:#F4EFDA;padding:28px 0;font-size:.86rem;}\n' +
+      '    .foot-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}\n' +
+      '    .foot-sign{margin-top:16px;display:flex;justify-content:flex-end;}\n' +
+      '    .kirkyama-sign{display:inline-flex;align-items:center;gap:8px;opacity:.92;color:#F4EFDA;font-size:.82rem;}\n' +
+      '    .kirkyama-sign img{height:20px;width:auto;}\n' +
+      '    @media(max-width:860px){nav.links{display:none;}.nav-toggle{display:inline-block;}.article-card{padding:24px 20px;}}\n' +
+      '  </style>\n</head>\n<body>\n' +
+      '<div class="top-prog"><div class="top-prog-bar" id="topProgBar"></div></div>\n' +
+      '<header class="site"><div class="wrap"><div class="nav-row">' +
+      '<a class="logo" href="index.html"><img src="assets/nova-logo.png" alt="Nova Etüt Salonu" class="logo-img"></a>' +
+      '<nav class="links"><a href="kocluk.html">Eğitim Koçluğu</a><a href="olanaklar.html">Olanaklar</a><a href="index.html#paketler">Üyelikler</a><a href="puan-hesaplama.html">Puan Hesapla</a><a href="rehber.html">Rehber</a><a href="index.html#iletisim">İletişim</a></nav>' +
+      '<div style="display:flex;align-items:center;gap:12px;"><a class="btn btn-solid" href="index.html#iletisim">Görüşme Planla</a><button class="nav-toggle" type="button" id="navToggle">☰</button></div>' +
+      '</div><div id="mobileMenu"><a href="index.html">Ana Sayfa</a><a href="kocluk.html">Eğitim Koçluğu</a><a href="olanaklar.html">Olanaklar</a><a href="rehber.html">Rehber</a><a href="index.html#iletisim">İletişim</a></div></div></header>\n' +
+      '<main><div class="wrap"><article class="article-card">\n' +
+      '  <p class="eyebrow">Rehber ' + numStr + ' · ' + escapeHtml(guide.categoryLabel) + ' · ' + escapeHtml(guide.readTime) + '</p>\n' +
+      '  <h1>' + escapeHtml(guide.title) + '</h1>\n' +
+      (guide.lead ? ('  <p class="art-lead">' + escapeHtml(guide.lead) + '</p>\n') : '') +
+      '  ' + secHtml + '\n  ' + calloutHtml + '\n  ' + refsHtml + '\n' +
+      '  <div class="art-pager"><a class="btn btn-line" href="rehber.html">← Tüm Rehber Yazılarına Dön</a><a class="btn btn-solid" href="index.html#iletisim">Ücretsiz Tanışma Günü Ayırt →</a></div>\n' +
+      '</article></div></main>\n' +
+      '<footer><div class="wrap"><div class="foot-row"><span><strong>Nova Etüt Salonu</strong> · Gültepe Mah. Aşık Veysel Bulvarı, Efa Life A Blok Altı, Batman</span><a href="rehber.html">← Rehber</a></div>' +
+      '<div class="foot-sign"><a class="kirkyama-sign" href="https://kirkyama.uk" target="_blank" rel="noopener noreferrer"><img src="assets/kirkyama-badge.png" alt="kırkyama." /><span>özenle sunar.</span></a></div></div></footer>\n' +
+      '<script>var nt=document.getElementById("navToggle"),mm=document.getElementById("mobileMenu");if(nt&&mm){nt.onclick=function(){mm.classList.toggle("open");};}' +
+      'window.addEventListener("scroll",function(){var d=document.documentElement;var p=(d.scrollTop/(d.scrollHeight-d.clientHeight))*100;document.getElementById("topProgBar").style.width=Math.min(100,Math.max(0,p))+"%";});<\/script>\n' +
+      '<script src="site-sync.js"><\/script>\n' +
+      '</body>\n</html>';
+  }
+
+  document.getElementById('saveGuideBtn').addEventListener('click', function () {
+    var title = document.getElementById('gTitle').value.trim();
+    var slug = slugify(document.getElementById('gSlug').value.trim() || title);
+    var catKey = document.getElementById('gCatKey').value;
+    if (!title) { showToast('Lütfen yazı başlığı girin.'); return; }
+
+    var entry = {
+      slug: slug,
+      categoryKey: catKey,
+      categoryLabel: CAT_LABELS[catKey] || 'Rehber',
+      readTime: document.getElementById('gReadTime').value.trim() || '4 dk okuma',
+      title: title,
+      summary: document.getElementById('gSummary').value.trim(),
+      tags: document.getElementById('gTags').value.split(',').map(function (x) { return x.trim(); }).filter(Boolean),
+      isStaticBuilt: true,
+      lead: document.getElementById('gLead').value.trim(),
+      sections: currentSections,
+      calloutTitle: document.getElementById('gCalloutTitle').value.trim(),
+      calloutText: document.getElementById('gCalloutText').value.trim(),
+      references: currentRefs
+    };
+
+    var targetIdx = editingGuideIndex >= 0 ? editingGuideIndex : siteData.guides.length;
+    if (editingGuideIndex >= 0) siteData.guides[editingGuideIndex] = entry;
+    else siteData.guides.push(entry);
+
+    var htmlPath = slug + '.html';
+    pendingFiles[htmlPath] = {
+      path: htmlPath,
+      content: buildStaticGuideHtml(entry, targetIdx),
+      encoding: 'utf-8'
+    };
+
+    document.getElementById('guideEditorCard').hidden = true;
+    setDirty(true);
+    updateBadges();
+    renderGuidesList();
+    showToast('Yazı kaydedildi ve ' + htmlPath + ' yayın kuyruğuna eklendi.');
+  });
+
+  /* ==================== TAB 5: PACKAGES & FAQS ==================== */
+  function renderPackagesEditor() {
+    var host = document.getElementById('packagesEditor');
+    host.innerHTML = '';
+    (siteData.packages.groups || []).forEach(function (grp, gi) {
+      var gBox = document.createElement('div');
+      gBox.className = 'rep-item';
+      gBox.innerHTML = '<div class="field"><label>Grup Başlığı #' + (gi + 1) + '</label><input type="text" data-grp="' + gi + '" value="' + escapeHtml(grp.groupTitle) + '" /></div>';
+      gBox.querySelector('[data-grp]').addEventListener('input', function () { grp.groupTitle = this.value; setDirty(true); });
+
+      (grp.items || []).forEach(function (it, ii) {
+        var row = document.createElement('div');
+        row.style.cssText = 'border-top:1px solid var(--line);padding-top:10px;margin-top:10px;';
+        row.innerHTML =
+          '<div class="grid-2">' +
+            '<div class="field"><label>Paket Adı</label><input type="text" data-pi="name" value="' + escapeHtml(it.name) + '" /></div>' +
+            '<div class="field"><label>Buton Yazısı</label><input type="text" data-pi="ctaText" value="' + escapeHtml(it.ctaText) + '" /></div>' +
+          '</div>' +
+          '<div class="field"><label>Açıklama</label><textarea data-pi="description">' + escapeHtml(it.description) + '</textarea></div>';
+        row.querySelectorAll('[data-pi]').forEach(function (inp) {
+          inp.addEventListener('input', function () { it[inp.getAttribute('data-pi')] = inp.value; setDirty(true); });
+        });
+        gBox.appendChild(row);
+      });
+      host.appendChild(gBox);
+    });
+  }
+
+  function renderFaqsEditor() {
+    var host = document.getElementById('faqsEditor');
+    host.innerHTML = '';
+    (siteData.faqs || []).forEach(function (item, idx) {
+      var box = document.createElement('div');
+      box.className = 'rep-item';
+      box.innerHTML =
+        '<div class="rep-head"><strong>SORU #' + (idx + 1) + '</strong><button type="button" class="btn btn-danger btn-sm" data-del="' + idx + '">Sil</button></div>' +
+        '<div class="field"><label>Soru</label><input type="text" data-f="q" value="' + escapeHtml(item.q) + '" /></div>' +
+        '<div class="field"><label>Cevap</label><textarea data-f="a">' + escapeHtml(item.a) + '</textarea></div>';
+      box.querySelectorAll('[data-f]').forEach(function (inp) {
+        inp.addEventListener('input', function () { item[inp.getAttribute('data-f')] = inp.value; setDirty(true); });
+      });
+      box.querySelector('[data-del]').addEventListener('click', function () {
+        if (!confirm('Bu soruyu silmek istiyor musunuz?')) return;
+        siteData.faqs.splice(idx, 1);
+        setDirty(true); renderFaqsEditor();
+      });
+      host.appendChild(box);
+    });
+  }
+
+  document.getElementById('addFaqBtn').addEventListener('click', function () {
+    siteData.faqs.push({ q: 'Yeni soru?', a: 'Cevap metnini buraya yazın.' });
+    setDirty(true); renderFaqsEditor();
+  });
+
+  /* ==================== TAB 7: PUBLISH, COUNTDOWN & HISTORY ==================== */
+  function startCloudflareCountdown() {
+    var box = document.getElementById('cfProgress');
+    var bar = document.getElementById('cfBar');
+    var status = document.getElementById('cfStatusText');
+    var timer = document.getElementById('cfTimerText');
+    var total = 45;
+    var left = total;
+    box.classList.add('show');
+    bar.style.width = '4%';
+    clearInterval(box._iv);
+    box._iv = setInterval(function () {
+      left--;
+      if (left <= 0) {
+        clearInterval(box._iv);
+        bar.style.width = '100%';
+        status.textContent = '✓ Yayın tamamlandı! Şimdi siteyi yenileyip kontrol edebilirsiniz.';
+        timer.textContent = 'Hazır';
+      } else {
+        bar.style.width = Math.round(((total - left) / total) * 100) + '%';
+        status.textContent = 'Siteniz güncelleniyor (lütfen sayfayı hemen yenilemeyin)...';
+        timer.textContent = left + ' sn';
+      }
+    }, 1000);
+  }
+
+  async function publishNow() {
+    setAlert('publishAlert', '', '');
+    if (!getBridgeUrl() || !sessionPassword) {
+      switchTab('yayinla');
+      setAlert('publishAlert', 'err', 'Canlı yayın için şifrenizle giriş yapmalısınız.');
+      return;
+    }
+
+    var b1 = document.getElementById('publishMainBtn');
+    var b2 = document.getElementById('quickPublishBtn');
+    b1.disabled = true; b2.disabled = true;
+    b1.textContent = 'Yayınlanıyor...'; b2.textContent = 'Yayınlanıyor...';
+
+    try {
+      siteData.meta.updatedAt = new Date().toISOString();
+      var filesPayload = Object.keys(pendingFiles).map(function (k) {
+        return { path: pendingFiles[k].path, content: pendingFiles[k].content, encoding: pendingFiles[k].encoding };
+      });
+      var note = (document.getElementById('commitNote') || {}).value || '';
+
+      var res = await callBridge({
+        action: 'publish',
+        password: sessionPassword,
+        siteDataJson: JSON.stringify(siteData, null, 2),
+        files: filesPayload,
+        deletes: pendingDeletes,
+        commitMessage: note.trim()
+      });
+
+      pendingFiles = {};
+      pendingDeletes = [];
+      setDirty(false);
+      document.getElementById('syncMeta').textContent = 'Son yayın: ' + (res.committedAt || 'Az önce');
+      setAlert('publishAlert', 'ok', 'Değişiklikler başarıyla yayına gönderildi. Yaklaşık 30–60 saniye içinde sitenizde görünecektir.');
+      showToast('Canlıya gönderildi!');
+      startCloudflareCountdown();
+      loadHistory();
+    } catch (err) {
+      switchTab('yayinla');
+      setAlert('publishAlert', 'err', err.message);
+      showToast('Hata: ' + err.message);
+    } finally {
+      b1.disabled = false; b2.disabled = false;
+      b1.textContent = 'Tek Tıkla Canlıya Al →'; b2.textContent = 'Tek Tıkla Canlıya Al →';
+    }
+  }
+
+  document.getElementById('publishMainBtn').addEventListener('click', publishNow);
+  document.getElementById('quickPublishBtn').addEventListener('click', publishNow);
+
+  async function loadHistory() {
+    if (!getBridgeUrl() || !sessionPassword) return;
+    var host = document.getElementById('historyList');
+    try {
+      var res = await callBridge({ action: 'list_history', password: sessionPassword });
+      var list = res.history || [];
+      if (!list.length) { host.innerHTML = '<p class="hint">Henüz geçmiş kaydı yok.</p>'; return; }
+      host.innerHTML = '';
+      list.forEach(function (item) {
+        var row = document.createElement('div');
+        row.className = 'rep-item';
+        row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;';
+        row.innerHTML =
+          '<div><strong>' + escapeHtml(item.shortSha) + '</strong> · ' + escapeHtml(item.message) +
+          '<div class="hint">' + escapeHtml(item.date ? new Date(item.date).toLocaleString('tr-TR') : '') + '</div></div>' +
+          '<button type="button" class="btn btn-line btn-sm" data-restore="' + escapeHtml(item.sha) + '">Bu Sürüme Dön</button>';
+        row.querySelector('[data-restore]').addEventListener('click', async function () {
+          if (!confirm('Bu sürüme dönmek istiyor musunuz? (Canlıya almak için ardından Yayınla butonuna basabilirsiniz.)')) return;
+          try {
+            var d = await callBridge({ action: 'get_data', password: sessionPassword, ref: item.sha });
+            siteData = d.siteData;
+            setDirty(true);
+            hydrateAllForms();
+            showToast('Eski sürüm yüklendi. Yayınlamak için "Tek Tıkla Canlıya Al"a basın.');
+          } catch (err) { showToast(err.message); }
+        });
+        host.appendChild(row);
+      });
+    } catch (err) {
+      host.innerHTML = '<p class="hint">Geçmiş alınamadı: ' + escapeHtml(err.message) + '</p>';
+    }
+  }
+
+  document.getElementById('loadHistoryBtn').addEventListener('click', loadHistory);
+
+  document.getElementById('exportJsonBtn').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'nova-site-data-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+  });
+
+  document.getElementById('importJsonInput').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        siteData = JSON.parse(String(reader.result || '{}'));
+        setDirty(true);
+        hydrateAllForms();
+        showToast('Yedek dosyası yüklendi.');
+      } catch (err) { setAlert('publishAlert', 'err', 'Geçersiz yedek dosyası.'); }
+    };
+    reader.readAsText(file, 'utf-8');
+    e.target.value = '';
+  });
+
+  /* ==================== SETTINGS MODAL ==================== */
+  var modal = document.getElementById('settingsModal');
+  document.getElementById('openSettingsBtn').addEventListener('click', function () {
+    document.getElementById('setBridgeUrl').value = getBridgeUrl();
+    setAlert('settingsAlert', '', '');
+    modal.classList.add('open');
+  });
+  document.getElementById('closeSettingsBtn').addEventListener('click', function () { modal.classList.remove('open'); });
+  document.getElementById('saveBridgeBtn').addEventListener('click', function () {
+    localStorage.setItem(LS_BRIDGE, document.getElementById('setBridgeUrl').value.trim());
+    setAlert('settingsAlert', 'ok', 'Bağlantı adresi kaydedildi.');
+  });
+  document.getElementById('changePassForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var cur = document.getElementById('curPass').value;
+    var n1 = document.getElementById('newPass').value;
+    var n2 = document.getElementById('newPass2').value;
+    if (n1.length < 8) { setAlert('settingsAlert', 'err', 'Yeni şifre en az 8 karakter olmalı.'); return; }
+    if (n1 !== n2) { setAlert('settingsAlert', 'err', 'Şifre tekrarı eşleşmiyor.'); return; }
+    try {
+      await callBridge({ action: 'change_password', password: cur, newPassword: n1 });
+      sessionPassword = n1; sessionStorage.setItem(SS_PASS, n1);
+      e.target.reset();
+      setAlert('settingsAlert', 'ok', 'Şifre güncellendi.');
+    } catch (err) { setAlert('settingsAlert', 'err', err.message); }
+  });
+
+  if (sessionPassword && getBridgeUrl()) {
+    enterApp(true);
+  }
+})();
+</script>
+</body>
+</html>
